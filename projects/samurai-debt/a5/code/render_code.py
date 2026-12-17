@@ -291,14 +291,41 @@ def L14(u, D):     # s14 ดาบคม กระเป๋าแบน: ปร�
             f.moth(.85 + .06 * math.sin(k * 8 + i) + .05 * k, .62 - .3 * k, .012, u * 20 + i, int(255 * min(1, (1 - k) * 4, k * 8)))
     return "s14", ops, fx
 
+# ---------- หุ่นเชิด AnimatedDrawings (ตัวละครขยับทั้งตัว) ----------
+PDIR = os.path.abspath(f"{HERE}/../puppet2/build")
+PUPPET = {13: ("sam13", "s13")}        # บรรทัด: (ชื่อตัวละคร, ภาพฉาก)
+_pup = {}
+def puppet(name, scene):
+    if name not in _pup:
+        fr = np.load(f"{PDIR}/{name}_motion_{name}.npz")["frames"]
+        ys, xs = np.nonzero(fr[0][..., 3] > 0); b0 = (xs.min(), ys.min(), xs.max(), ys.max())
+        bx = list(map(int, open(f"{PDIR}/{name}_box.txt").read().split()))
+        m = np.array(Image.open(f"{PDIR}/{name}_mask.png")) > 127
+        my, mx = np.nonzero(m); bm = (bx[0] + mx.min(), bx[1] + my.min(), bx[0] + mx.max(), bx[1] + my.max())
+        sc = (bm[3] - bm[1]) / (b0[3] - b0[1])
+        ox = (bm[0] + bm[2]) / 2 - sc * (b0[0] + b0[2]) / 2; oy = bm[3] - sc * b0[3]
+        bg = np.asarray(Image.open(f"{PDIR}/{scene}_{name}_bg.png").convert("RGB"))
+        ih, iw = bg.shape[:2]
+        _pup[name] = dict(fr=fr, sc=sc, ox=ox, oy=oy, bg=bg, box=(bm[0] / iw, bm[1] / ih, bm[2] / iw, bm[3] / ih))
+    return _pup[name]
+
 SCENES = [L01, L02, L03, L04, L05, L06, L07, L08, L09, L10, L11, L12, L13, L14]
 
 # ---------- ประกอบเฟรม ----------
 def scene_view(i, t):
     l = R.lines[i]; D = l["e"] - l["t"]; u = t - l["t"]
     name, ops, fx = SCENES[i](u, D)
-    img = warp(base(name), ops)
-    im = Image.fromarray(img); f = FX(im); fx(f); im = f.done(im)
+    if i + 1 in PUPPET:
+        pp = puppet(*PUPPET[i + 1]); x0, y0, x1, y1 = pp["box"]
+        ops = [o for o in ops if not (x0 <= o["c"][0] <= x1 and y0 <= o["c"][1] <= y1)]   # ส่วนของตัวละครให้หุ่นขยับแทน
+        im = Image.fromarray(warp(pp["bg"], ops))
+        fr = pp["fr"][min(int(u * 30), len(pp["fr"]) - 1)]
+        ch = Image.fromarray(fr).resize((int(fr.shape[1] * pp["sc"]), int(fr.shape[0] * pp["sc"])), Image.LANCZOS)
+        im = im.convert("RGBA"); im.alpha_composite(ch, (int(pp["ox"]), int(pp["oy"]))) if pp["ox"] >= 0 and pp["oy"] >= 0 else im.paste(ch, (int(pp["ox"]), int(pp["oy"])), ch)
+        im = im.convert("RGB")
+    else:
+        im = Image.fromarray(warp(base(name), ops))
+    f = FX(im); fx(f); im = f.done(im)
     sw, sh = im.size
     (x0, y0, z0), (x1, y1, z1) = l["cam"]
     k = ease(u / D)
