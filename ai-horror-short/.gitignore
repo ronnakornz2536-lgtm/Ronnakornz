@@ -5,3 +5,4 @@ stills/
 examples/*/clips/
 examples/*/*.mp4
 __pycache__/
+style-ref/
