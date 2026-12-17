@@ -294,6 +294,13 @@ def L14(u, D):     # s14 ดาบคม กระเป๋าแบน: ปร�
 # ---------- หุ่นเชิด AnimatedDrawings (ตัวละครขยับทั้งตัว) ----------
 PDIR = os.path.abspath(f"{HERE}/../puppet2/build")
 PUPPET = {13: ("sam13", "s13")}        # บรรทัด: (ชื่อตัวละคร, ภาพฉาก)
+STYLE = os.environ.get("STYLE", "ad")    # ad = AnimatedDrawings, rigid = หุ่นชิ้นแข็ง (แบบ C01)
+_rig = {}
+def rigid(name):
+    if name not in _rig:
+        sys.path.insert(0, os.path.abspath(f"{HERE}/../puppet2")); import rigid as RG
+        _rig[name] = RG.RIGS[name]()
+    return _rig[name]
 _pup = {}
 def puppet(name, scene):
     if name not in _pup:
@@ -319,9 +326,14 @@ def scene_view(i, t):
         pp = puppet(*PUPPET[i + 1]); x0, y0, x1, y1 = pp["box"]
         ops = [o for o in ops if not (x0 <= o["c"][0] <= x1 and y0 <= o["c"][1] <= y1)]   # ส่วนของตัวละครให้หุ่นขยับแทน
         im = Image.fromarray(warp(pp["bg"], ops))
-        fr = pp["fr"][min(int(u * 30), len(pp["fr"]) - 1)]
-        ch = Image.fromarray(fr).resize((int(fr.shape[1] * pp["sc"]), int(fr.shape[0] * pp["sc"])), Image.LANCZOS)
-        im = im.convert("RGBA"); im.alpha_composite(ch, (int(pp["ox"]), int(pp["oy"]))) if pp["ox"] >= 0 and pp["oy"] >= 0 else im.paste(ch, (int(pp["ox"]), int(pp["oy"])), ch)
+        im = im.convert("RGBA")
+        if STYLE == "rigid":
+            ch, bx = rigid(PUPPET[i + 1][0]).layer(u, D)
+            im.alpha_composite(ch, (bx[0], bx[1]))
+        else:
+            fr = pp["fr"][min(int(u * 30), len(pp["fr"]) - 1)]
+            ch = Image.fromarray(fr).resize((int(fr.shape[1] * pp["sc"]), int(fr.shape[0] * pp["sc"])), Image.LANCZOS)
+            im.paste(ch, (int(pp["ox"]), int(pp["oy"])), ch)
         im = im.convert("RGB")
     else:
         im = Image.fromarray(warp(base(name), ops))
