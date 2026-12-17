@@ -1,0 +1,375 @@
+{
+ "name": "yarn_cat",
+ "title": "แมวไหมพรม (Yarn Cat)",
+ "logline": "ตุ๊กตาแมวไหมพรมเก่า ๆ ที่ตกอยู่บนพื้น ลุกขึ้นมาสู้กับก้อนหมึกดำที่คลานออกจากใต้เตียง ด้วยไม้ถักกับด้ายไหมพรม เพื่อปกป้องเด็กหญิงที่หลับอยู่ — แต่ใต้เตียงยังมีอีก",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "grade": "none",
+ "on_twos": true,
+ "bloom": 0.2,
+ "grain": 3,
+ "vignette": false,
+ "style": "Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, child's bedroom at night, deep blue monochrome palette, cold moonlight beam through the window, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.",
+ "character_style": "Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded with clean thin lineart, cool blue night lighting, no background details. No text, no watermark.",
+ "video_style": {
+  "subtle": "Japanese 2D anime animation, limited animation, camera locked off, only small subtle movement, everything else stays still, no 3D, no morphing, no new characters, no dialogue, no music.",
+  "action": "Japanese 2D anime action animation, fast smeared motion with heavy motion blur, short and impactful, no 3D, no new characters, no dialogue, no music."
+ },
+ "characters": {
+  "GIRL": "a 6-year-old girl with a short black bob haircut and straight bangs, simple clean anime face design, light blue pajamas",
+  "CAT": "a small handmade knitted wool cat doll about 30 cm tall, faded cream yarn with visible knit texture, patched with mismatched yarn squares, one eye is an embroidered X stitch, the other eye is a round green glass marble, a loose red yarn tail, slightly lumpy shape",
+  "INK": "a creature made of thick black ink smoke with fuzzy charcoal-scribble edges that dissolve into the air, long thin spider-like limbs, several simple round white eyes with black outlines, a wide mouth with rows of thin white needle teeth"
+ },
+ "audio": {
+  "peak_db": -2.0,
+  "beds": [
+   {
+    "type": "piano",
+    "from": 0,
+    "to": "s02.end",
+    "gain": 0
+   },
+   {
+    "type": "silence",
+    "from": "s03",
+    "to": "s03.end",
+    "gain": 0
+   },
+   {
+    "type": "drone",
+    "from": "s04",
+    "to": "s10.end",
+    "gain": -16
+   },
+   {
+    "type": "silence",
+    "from": "s10.end",
+    "to": "s11",
+    "gain": 0
+   },
+   {
+    "type": "piano",
+    "from": "s11",
+    "to": 31.4,
+    "gain": -4
+   },
+   {
+    "type": "silence",
+    "from": 31.4,
+    "to": "s12.end",
+    "gain": 0
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "dur": 2.3,
+   "in": "fade",
+   "in_dur": 0.5,
+   "file": "clips/s01.mp4",
+   "motion": "subtle",
+   "note": "เปิด: มือหมึกดำนิ้วยาวคืบออกมาจากใต้เตียง ขอบมือรับแสงอุ่นจากไฟหัวเตียง (ภาพเกือบมืดทั้งเฟรม)",
+   "sfx": [
+    {
+     "type": "breath",
+     "at": 0.6,
+     "gain": -12
+    }
+   ],
+   "image_prompt": "Low angle at floor level in a very dark bedroom, a long-fingered hand made of black ink smoke creeping out from under the bed skirt onto the wooden floor, its fingertips rim-lit by the warm glow of the nightlight, most of the frame in deep shadow.",
+   "video_prompt": "The ink fingers slowly spread across the floorboards a little."
+  },
+  {
+   "id": "s02",
+   "dur": 5.0,
+   "file": "clips/s02.mp4",
+   "motion": "subtle",
+   "push": 0.03,
+   "test_shot": true,
+   "note": "Wide: INK ลุกขึ้นโค้งเหนือเตียง เด็กหลับ ตุ๊กตาแมวตกคว่ำอยู่บนพรม — ช็อตนี้กำหนดลุคทั้งเรื่อง ใช้เป็นช็อตทดสอบ",
+   "sfx": [
+    {
+     "type": "breath",
+     "at": 2.0,
+     "gain": -10
+    }
+   ],
+   "image_prompt": "Wide shot of the whole bedroom from a low angle: GIRL asleep in a small wooden bed under the window, the INK creature risen and arching over the bed with its long limbs on the bedframe, CAT lying face down on a round rug on the floor in the foreground, moonlight beam crossing the room, crescent-moon nightlight glowing on the bedside table.",
+   "video_prompt": "The ink creature slowly leans closer over the sleeping girl. The girl and the doll stay still."
+  },
+  {
+   "id": "s03",
+   "dur": 2.0,
+   "file": "clips/s03.mp4",
+   "motion": "subtle",
+   "note": "Close: ปากฟันเข็มเหนือใบหน้าเด็ก หยดหมึกย้อย — ความเงียบก่อนตกใจ",
+   "image_prompt": "Close-up from beside the pillow: the INK creature's wide mouth with rows of thin white needle teeth hanging just above GIRL's sleeping face, a drop of black ink dripping from a tooth.",
+   "video_prompt": "A single drop of black ink stretches slowly from a tooth. The mouth opens a little wider.",
+   "sfx": [
+    {
+     "type": "riser",
+     "at": 1.0,
+     "dur": 0.8,
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "dur": 1.1,
+   "file": "clips/s04.mp4",
+   "motion": "action",
+   "blur": true,
+   "shake": {
+    "at": 0.5,
+    "amount": 16,
+    "len": 0.4
+   },
+   "note": "แขนไหมพรมของแมวพุ่งเข้าเฟรม ต่อยเข้าขากรรไกร",
+   "sfx": [
+    {
+     "type": "hit",
+     "at": -0.2,
+     "gain": -3
+    },
+    {
+     "type": "whoosh",
+     "at": 0.1,
+     "gain": -8
+    },
+    {
+     "type": "hit",
+     "at": 0.5,
+     "gain": -1
+    }
+   ],
+   "image_prompt": "Close shot over GIRL's sleeping head: a lumpy knitted yarn paw of CAT punching up into the INK creature's needle-teeth jaw from the bottom of the frame.",
+   "video_prompt": "The knitted paw slams into the jaw and knocks it upward."
+  },
+  {
+   "id": "s05",
+   "dur": 0.8,
+   "in": "flash",
+   "file": "clips/s05.mp4",
+   "motion": "subtle",
+   "note": "แฟลชขาว: หน้าแมวใกล้ ๆ ตาลูกแก้วเขียวสว่างวาบ — เสียงเงียบวูบ 0.6 วิ (ตามต้นฉบับ)",
+   "sfx": [
+    {
+     "type": "mute",
+     "at": 0.05,
+     "dur": 0.6
+    },
+    {
+     "type": "shimmer",
+     "at": 0.05,
+     "gain": -16
+    }
+   ],
+   "image_prompt": "Extreme close-up of CAT's knitted face holding the INK creature's jaw open with both paws, its green glass marble eye glowing bright green, the X-stitch eye beside it.",
+   "video_prompt": "The green marble eye flares with light."
+  },
+  {
+   "id": "s06",
+   "dur": 6.0,
+   "file": "clips/s06.mp4",
+   "motion": "action",
+   "blur": true,
+   "note": "Wide ฉากต่อสู้: แมวกับหมึกกลิ้งไปบนเตียงและพื้น ภาพเบลอแรง (ตั้งใจ) — 2 วินาทีท้ายเสียงเงียบลง (ตามต้นฉบับ)",
+   "sfx": [
+    {
+     "type": "hit",
+     "at": 0.0,
+     "gain": 0
+    },
+    {
+     "type": "screech",
+     "at": 0.3,
+     "gain": -6
+    },
+    {
+     "type": "hit",
+     "at": 0.8,
+     "gain": -3
+    },
+    {
+     "type": "hit",
+     "at": 1.4,
+     "gain": -2
+    },
+    {
+     "type": "whoosh",
+     "at": 1.8,
+     "gain": -8
+    },
+    {
+     "type": "hit",
+     "at": 2.2,
+     "gain": -3
+    },
+    {
+     "type": "screech",
+     "at": 2.5,
+     "gain": -8
+    },
+    {
+     "type": "hit",
+     "at": 2.8,
+     "gain": -1
+    },
+    {
+     "type": "hit",
+     "at": 3.3,
+     "gain": -4
+    }
+   ],
+   "image_prompt": "Wide shot of the bedroom: CAT and the INK creature locked in a struggle on the floor beside the bed, black ink splashing, GIRL still asleep in bed, moonlight beam.",
+   "video_prompt": "The doll and the ink creature wrestle and tumble across the floor, ink splattering."
+  },
+  {
+   "id": "s07",
+   "dur": 2.0,
+   "file": "clips/s07.mp4",
+   "motion": "subtle",
+   "push": 0.04,
+   "note": "Low angle ฮีโร่: แมวยืนหันหลัง ถือไม้ถักไหมพรมเหมือนหอก ด้ายแดงยาวลาก",
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": 0.0,
+     "gain": -10
+    },
+    {
+     "type": "hit",
+     "at": 1.4,
+     "gain": -3
+    }
+   ],
+   "image_prompt": "Very low angle from behind CAT standing on the rug, holding a long wooden knitting needle like a spear, a loose red yarn trailing from its paw, the INK creature blurred in the background.",
+   "video_prompt": "The doll tightens its grip on the knitting needle, the red yarn sways."
+  },
+  {
+   "id": "s08",
+   "dur": 3.7,
+   "file": "clips/s08.mp4",
+   "motion": "subtle",
+   "note": "INK ถูกด้ายแดงมัดกับพื้น ไม้ถักปักอยู่ แมวยืนเหนือมัน",
+   "sfx": [
+    {
+     "type": "hit",
+     "at": 0.3,
+     "gain": -14
+    },
+    {
+     "type": "screech",
+     "at": 1.6,
+     "gain": -6,
+     "dur": 1.6
+    },
+    {
+     "type": "hit",
+     "at": 1.9,
+     "gain": -2
+    },
+    {
+     "type": "hit",
+     "at": 2.5,
+     "gain": -3
+    },
+    {
+     "type": "hit",
+     "at": 3.1,
+     "gain": -2
+    }
+   ],
+   "image_prompt": "Medium shot by the bed: the INK creature pinned flat on the floor, wrapped tightly in red yarn, a knitting needle stuck through it into the floorboards, its white eyes wide, CAT standing over it with its green eye glowing.",
+   "video_prompt": "The tied-up ink creature twitches weakly against the red yarn."
+  },
+  {
+   "id": "s09",
+   "dur": 1.6,
+   "file": "clips/s09.mp4",
+   "motion": "action",
+   "blur": true,
+   "shake": {
+    "at": 1.15,
+    "amount": 12,
+    "len": 0.4
+   },
+   "note": "INK ละลายเป็นแอ่งหมึก",
+   "sfx": [
+    {
+     "type": "hit",
+     "at": 1.15,
+     "gain": 0
+    }
+   ],
+   "image_prompt": "Medium shot: the INK creature melting into a spreading puddle of black ink on the floor, wisps of black smoke rising, CAT standing at the edge of the puddle.",
+   "video_prompt": "The creature collapses and melts into a black ink puddle, smoke rising."
+  },
+  {
+   "id": "s10",
+   "dur": 0.8,
+   "file": "clips/s10.mp4",
+   "motion": "subtle",
+   "out": "fade",
+   "out_dur": 0.3,
+   "note": "เปิดด้วย impact frame (แวบขาว-ดำ 0.12 วิ ทำด้วยโค้ด) แล้วแมวยืนเหนือแอ่งหมึก ตาเขียวค่อย ๆ หรี่",
+   "image_prompt": "CAT standing alone over the black ink puddle on the floor, green marble eye glowing softly, moonlight on the floorboards.",
+   "video_prompt": "The green eye slowly dims.",
+   "sfx": [
+    {
+     "type": "screech",
+     "at": 0.15,
+     "gain": -10,
+     "dur": 0.6
+    }
+   ],
+   "impact": {
+    "at": 0.0,
+    "dur": 0.12
+   }
+  },
+  {
+   "id": "s11",
+   "dur": 4.0,
+   "in": "black",
+   "in_dur": 0.9,
+   "file": "clips/s11.mp4",
+   "motion": "subtle",
+   "note": "สงบ: เด็กหลับกอดตุ๊กตาแมว ไฟหัวเตียงรูปจันทร์เสี้ยวเรือง (เพลงเปียโนกลับมา)",
+   "image_prompt": "Medium close-up of GIRL sleeping peacefully on her side, hugging CAT under her arm, the crescent-moon nightlight glowing warmly on the bedside table behind her, soft moonlight on the blanket.",
+   "video_prompt": "The girl breathes softly in her sleep."
+  },
+  {
+   "id": "s12",
+   "dur": 4.5,
+   "file": "clips/s12.mp4",
+   "motion": "subtle",
+   "out": "fade",
+   "out_dur": 0.4,
+   "note": "หักมุม: มุมต่ำจากหมอนมองไปที่ขอบเตียง นิ้วหมึกหลายนิ้วโผล่ออกมาอีก — ตาแมวตรงหน้ากล้องเรืองเขียวขึ้น",
+   "sfx": [
+    {
+     "type": "hit",
+     "at": 0.8,
+     "gain": -6
+    },
+    {
+     "type": "screech",
+     "at": 2.0,
+     "gain": -12,
+     "dur": 2.4
+    },
+    {
+     "type": "hit",
+     "at": 2.8,
+     "gain": -4
+    }
+   ],
+   "image_prompt": "Low angle from the pillow looking across the edge of the bed toward the dark floor, several black ink fingers curling up over the bed edge, CAT's knitted head blurred in the foreground with its green marble eye.",
+   "video_prompt": "More ink fingers creep up over the edge. In the foreground the doll's green eye slowly lights up."
+  }
+ ]
+}

@@ -1,49 +1,47 @@
 # ai-horror-short — ตัวประกอบหนังสั้นสยองแนวอนิเมะ AI
 
-แนวเดียวกับคลิปตัวอย่าง: 16:9 โทนน้ำเงินกลางคืน ~35 วินาที ไม่มีพากย์ มีแต่ดนตรี + เอฟเฟกต์
-ฟุตเทจคุณเจนเองด้วย AI (Kling / Veo / Hailuo ฯลฯ) — โค้ดนี้ทำส่วนที่เหลือ: ตัดต่อตามเวลา, แฟลช/จอดำ,
-กล้องดัน/สั่น, ปรับสีให้เป็นเรื่องเดียวกัน, ไตเติลไทย และ **สังเคราะห์เสียงทั้งหมด** (ไม่ต้องหาเพลง)
+แนวเดียวกับคลิปตัวอย่าง: 16:9 โทนน้ำเงินกลางคืน ~35 วินาที ไม่มีพากย์ มีแต่เปียโน + เอฟเฟกต์
+ฟุตเทจคุณเจนเองด้วย AI (Flow/Veo, Kling ฯลฯ) — โค้ดนี้ทำส่วนที่เหลือ: ตัดตามเวลา, ขยับแบบอนิเมะ (on twos),
+motion blur ช็อตแอ็กชัน, impact frame, แฟลช/จอดำ, กล้องดัน/สั่น, bloom และ **สังเคราะห์เสียงทั้งหมด**
 
-ต้องมี: `ffmpeg`, `python3`, `numpy`, `scipy`
+ต้องมี: `ffmpeg`, `python3`, `numpy`, `scipy`  ·  skill คู่กัน: `../skills/ai-anime-horror-short/SKILL.md`
 
-## ขั้นตอน
+## ขั้นตอน (ประหยัดเครดิตเจน)
 ```bash
 cd ai-horror-short
-# 1) ส่งออก prompt ทุกช็อต ไปเจนภาพเฟรมแรก + image-to-video
-python assemble.py examples/night-watch/shotlist.json --prompts
-# 2) ฟังเสียงก่อน (ไม่ต้องมีคลิป)
-python assemble.py examples/night-watch/shotlist.json --audio-only
-# 3) (ถ้าอยากทดสอบ) สร้างคลิปปลอมแล้วเรนเดอร์พรีวิว 640x360
-python make_placeholders.py examples/night-watch/shotlist.json
-python assemble.py examples/night-watch/shotlist.json --preview
-# 4) วางคลิปจริงทับใน clips/s01.mp4 ... แล้วดูภาพนิ่งกลางแต่ละช็อต
-python assemble.py examples/night-watch/shotlist.json --stills
-# 5) เรนเดอร์จริง 1920x1080
-python assemble.py examples/night-watch/shotlist.json
+# 1) ส่งออก prompt: ตัวละครก่อน → ช็อตทดสอบ ⭐ → ช็อตที่เหลือ
+python assemble.py examples/yarn-cat/shotlist.json --prompts
+# 2) เจน "ภาพ" ตัวละคร + ภาพช็อตทดสอบ ส่งให้ Claude ตรวจก่อน แล้วค่อยเจนวิดีโอ/ช็อตอื่น
+# 3) ฟังเสียงได้ก่อนมีคลิป
+python assemble.py examples/yarn-cat/shotlist.json --audio-only     # -> examples/yarn-cat/build/audio.wav
+# 4) วางคลิปจริงที่ clips/s01.mp4 ... ดูภาพนิ่งกลางแต่ละช็อต
+python assemble.py examples/yarn-cat/shotlist.json --stills
+# 5) เรนเดอร์จริงครั้งเดียว 1920x1080
+python assemble.py examples/yarn-cat/shotlist.json
 ```
+ทดสอบ pipeline โดยไม่มีคลิป: `python make_placeholders.py examples/yarn-cat/shotlist.json` แล้ว `--preview`
 
 ## shotlist.json
-ระดับเรื่อง: `name, title, width, height, fps, grade (night_blue|warm_morning|none), grain, vignette, style, characters, audio, shots`
+ระดับเรื่อง: `name, title, logline, width, height, fps, on_twos, bloom, grain, vignette, grade, style, video_style{subtle,action}, characters, audio, shots`
+(ค่าระดับเรื่องตั้งซ้ำในช็อตได้)
 
-แต่ละช็อต:
-| key | ความหมาย |
+| key ในช็อต | ความหมาย |
 |---|---|
-| `id`, `dur` | ชื่อช็อต, ความยาวในหนัง (วินาที) |
-| `file` | คลิปหรือรูป (ไม่ใส่ = จอดำ ใช้ทำไตเติล) |
-| `start`, `speed` | ตัดหัวคลิปกี่วินาที, ความเร็ว (0.8 = ช้าลง) — คลิปสั้นไปจะค้างเฟรมสุดท้าย |
-| `in` | `cut` / `fade` / `flash` (แฟลชขาว) / `black` (แทรกจอดำ `in_dur` วินาทีก่อนช็อต) |
-| `out` | `fade` (เฟดดำท้ายช็อต, `out_dur`) |
-| `push` | กล้องดันเข้าช้า ๆ เช่น 0.05 (ค่าติดลบ = ถอยออก) |
-| `shake` | `{"at":1.2, "amount":14, "len":0.6}` กล้องสั่นตอนปะทะ |
-| `grade` | ปรับสีเฉพาะช็อต |
-| `text`, `text_size` | ข้อความกลางจอ (ไตเติล) ฟอนต์ Prompt |
-| `sfx` | `[{"type":"hit","at":0.4,"gain":-2,"dur":?}]` เวลานับจากต้นช็อต |
-| `image_prompt`, `video_prompt`, `note` | ไว้ส่งออก prompts.md |
+| `id`, `dur`, `file` | ชื่อ, ความยาวที่ใช้ (วิ), คลิป/รูป (ไม่ใส่ = จอดำ) |
+| `start`, `speed` | เริ่มใช้คลิปที่วินาทีไหน (เลือกช่วงก่อน AI เพี้ยน), ความเร็ว |
+| `motion` | `subtle` / `action` — เลือกคำต่อท้าย prompt วิดีโอ |
+| `test_shot` | `true` = ช็อตทดสอบ ขึ้นก่อนในไฟล์ prompt |
+| `on_twos` | ขยับ 12 ภาพ/วิ แบบอนิเมะ (ค่าเริ่มต้น true) |
+| `blur` | motion blur (ช็อตต่อสู้) |
+| `impact` | `{"at":0,"dur":0.12}` แวบภาพขาว-ดำคอนทราสต์จัด (ได้ผลดีเมื่อตัวละครสว่างกว่าพื้นหลัง) |
+| `in` / `out` | `cut` `fade` `flash` `black`(+`in_dur`) / `fade`(+`out_dur`) |
+| `push`, `shake` | กล้องดันช้า ๆ, กล้องสั่น `{"at","amount","len"}` |
+| `grade`, `bloom`, `grain`, `vignette` | ค่าเริ่มต้น none / 0.2 / 3 / false (ทดสอบกับภาพอนิเมะจริงแล้ว) |
+| `text` | ข้อความกลางจอ ฟอนต์ Prompt |
+| `sfx` | `[{"type","at","gain","dur"}]` เวลานับจากต้นช็อต (ติดลบได้) |
+| `image_prompt`, `video_prompt`, `note` | ไปอยู่ในไฟล์ prompts |
 
-`audio.beds`: `[{"type":"lullaby","from":0,"to":"s02.end","gain":-1}]` — `from/to` เป็นวินาที, `"s03"` (ต้นช็อต) หรือ `"s03.end"`
-
-เสียงที่มี — bed: `lullaby, lullaby_broken, drone, tension, warm, silence`
-sfx: `hit, boom, whoosh, riser, heartbeat, creak, stinger, shimmer, tick, wind_up, breath, glitch`
-ฟังทุกเสียงเรียงกัน: `python sfx.py demo.wav`
-
-Skill ที่คู่กัน: `../skills/ai-anime-horror-short/SKILL.md`
+`audio.beds`: `{"type","from","to","gain"}` — เวลาเป็นวินาที, `"s03"` หรือ `"s03.end"`
+bed: `piano, lullaby, lullaby_broken, drone, tension, warm, silence`
+sfx: `screech, hit, boom, whoosh, riser, heartbeat, creak, stinger, shimmer, tick, wind_up, breath, glitch` และ `mute` (`floor_db`)
+ฟังทุก sfx: `python sfx.py demo.wav`

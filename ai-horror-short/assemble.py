@@ -25,8 +25,8 @@ IMG_EXT = (".png", ".jpg", ".jpeg", ".webp")
 
 GRADES = {
     # โทนน้ำเงินกลางคืนแบบคลิปตัวอย่าง (ทำให้คลิปจาก AI หลายตัวดูเป็นเรื่องเดียวกัน)
-    "night_blue": "eq=contrast=1.06:brightness=-0.03:saturation=1.05,"
-                  "colorbalance=rs=-0.06:gs=-0.02:bs=0.10:rm=-0.04:bm=0.06:rh=0.02:bh=0.03",
+    # ใช้เฉพาะเมื่อคลิปจากหลายเครื่องมือสีไม่เข้ากัน — ถ้าภาพเจนมาถูกโทนแล้วอย่าใช้ (ทดสอบแล้วทำภาพมืด/เพี้ยน)
+    "night_blue": "colorbalance=rs=-0.03:bs=0.04:rm=-0.02:bm=0.03",
     "warm_morning": "eq=contrast=1.02:brightness=0.02:saturation=1.08,"
                     "colorbalance=rs=0.05:bs=-0.04:rm=0.04:bm=-0.03",
     "none": "",
@@ -93,12 +93,32 @@ def shot_filter(s, W, H, fps, cfg):
                  f"crop={W}:{H}:x='{a}+{k}*sin(t*83)':y='{a}+{k}*cos(t*67)'")
     f.append(f"tpad=stop_mode=clone:stop_duration={dur}")
     f.append(f"trim=duration={dur},setpts=PTS-STARTPTS")
-    g = GRADES.get(s.get("grade", cfg.get("grade", "night_blue")), "")
+    opt = lambda k, d: s.get(k, cfg.get(k, d))  # noqa: E731  ค่าต่อช็อต > ค่าทั้งเรื่อง > ค่าเริ่มต้น
+    # motion blur สำหรับช็อตแอ็กชัน (ต้นฉบับช็อตต่อสู้เบลอทั้งช็อต) ช่วยซ่อนภาพเละของ AI
+    if s.get("blur"):
+        f.append("tmix=frames=3:weights='1 2 1'")
+    # ขยับแบบอนิเมะ "on twos": ต้นฉบับวัดได้ ~12 ภาพใหม่/วินาที ส่วนคลิป AI ลื่น 24-30 ภาพ/วินาที
+    # จึงดูลอย -> ลดเหลือ 12 แล้วเล่นที่ fps เดิม (ค้างภาพละ 2-3 เฟรม)
+    if opt("on_twos", True):
+        f.append(f"fps=12,fps={fps}")
+    # impact frame แบบอนิเมะ: แวบภาพขาว-ดำคอนทราสต์จัด (ตัวละครขาวบนพื้นดำ) ~0.1 วิ ตอนปะทะ
+    # ต้นฉบับใช้ที่ 24.66 วิ  impact = {"at": 0.0, "dur": 0.12}
+    imp = s.get("impact")
+    if imp:
+        a0, a1 = imp.get("at", 0.0), imp.get("at", 0.0) + imp.get("dur", 0.12)
+        en = f"enable='between(t,{a0},{a1})'"
+        f.append(f"hue=s=0:{en},curves=all='0/0 0.42/0 0.58/1 1/1':{en}")
+    g = GRADES.get(opt("grade", "none"), "")
     if g:
         f.append(g)
-    if cfg.get("vignette", True):
+    # bloom: แสงฟุ้งรอบจุดสว่าง (หน้าต่าง, ไฟหัวเตียง, ตาเรือง) แบบในต้นฉบับ
+    bloom = opt("bloom", 0.2)
+    if bloom:
+        f.append(f"split[m][g];[g]curves=all='0/0 0.72/0 1/1',gblur=sigma={max(2, W // 90)}[gb];"
+                 f"[m][gb]blend=all_mode=screen:all_opacity={bloom}")
+    if opt("vignette", False):
         f.append("vignette=angle=PI/5")
-    grain = cfg.get("grain", 5)
+    grain = opt("grain", 3)
     if grain:
         f.append(f"noise=alls={grain}:allf=t")
     if s.get("text"):  # ไตเติล/ข้อความบนจอ (เช่นชื่อเรื่องตอนจบ)
@@ -164,25 +184,37 @@ def build_audio(cfg, tl, total, out_wav):
 
 def export_prompts(cfg, path):
     style = cfg.get("style", "")
+    vstyle = cfg.get("video_style", {})
     chars = cfg.get("characters", {})
-    L = [f"# {cfg.get('title', 'untitled')} — prompts\n",
-         f"**Style block (ต่อท้ายทุก prompt):** {style}\n"]
-    if chars:
-        L.append("## ตัวละคร (ใช้คำบรรยายเดิมทุกช็อต / ทำภาพอ้างอิงตัวละครก่อน)\n")
-        for k, v in chars.items():
-            L.append(f"- **{k}**: {v}")
-        L.append("")
     _, total = timeline(cfg["shots"])
-    L.append(f"รวม {len(cfg['shots'])} ช็อต ยาว {total:.1f} วินาที\n")
-    for s in cfg["shots"]:
-        L.append(f"## {s['id']} — {s['dur']}s  ({s.get('in', 'cut')})  ไฟล์: `{s.get('file', '')}`")
+    L = [f"# {cfg.get('title', 'untitled')} — prompts\n",
+         f"{cfg.get('logline', '')}\n",
+         f"รวม {len(cfg['shots'])} ช็อต ยาว {total:.1f} วินาที\n",
+         "## ลำดับการเจน (ประหยัดเครดิต)",
+         "1. เจน **ภาพ** อ้างอิงตัวละครก่อน (ด้านล่าง) เลือกแบบที่ใช่ แล้วใช้เป็นภาพอ้างอิงทุกช็อต",
+         "2. เจนเฉพาะ **ช็อตทดสอบ** (ภาพก่อน → ส่งให้ Claude ตรวจ → ค่อยทำวิดีโอ) ห้ามเจนทั้งเรื่องทีเดียว",
+         "3. ช็อตทดสอบผ่านแล้วค่อยเจนช็อตที่เหลือ: ภาพเฟรมแรก → วิดีโอจากภาพ (Frames to Video)",
+         "4. คลิปวิดีโอยาวกว่าที่ใช้ได้ — เราใช้แค่ช่วงที่ดีที่สุดตามความยาวช็อต (ตั้ง `start` ใน shotlist)\n"]
+    if chars:
+        L.append("## ภาพอ้างอิงตัวละคร (เจนก่อน)\n")
+        for k, v in chars.items():
+            cstyle = cfg.get("character_style", style)
+            L.append(f"**{k}**\n```\nCharacter reference sheet, {v}, front view and side view, "
+                     f"neutral pose, plain dark blue background. {cstyle}\n```")
+        L.append("")
+    shots = sorted(cfg["shots"], key=lambda s: not s.get("test_shot"))
+    for s in shots:
+        if not (s.get("image_prompt") or s.get("video_prompt")):
+            continue
+        tag = "  ⭐ ช็อตทดสอบ — เจนอันนี้อันเดียวก่อน" if s.get("test_shot") else ""
+        L.append(f"## {s['id']} — ใช้ {s['dur']}s  ไฟล์: `{s.get('file', '')}`{tag}")
         if s.get("note"):
             L.append(f"_{s['note']}_\n")
         if s.get("image_prompt"):
-            L.append(f"**Image (เฟรมแรก):**\n```\n{s['image_prompt']} {style}\n```")
+            L.append(f"**ภาพเฟรมแรก:**\n```\n{s['image_prompt']} {style}\n```")
         if s.get("video_prompt"):
-            L.append(f"**Video (image-to-video, เจนยาว ≥ {max(5, round(s['dur'] + 1))}s):**\n"
-                     f"```\n{s['video_prompt']}\n```")
+            suf = vstyle.get(s.get("motion", "subtle"), "")
+            L.append(f"**วิดีโอจากภาพ ({s.get('motion', 'subtle')}):**\n```\n{s['video_prompt']} {suf}\n```")
         L.append("")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(L))

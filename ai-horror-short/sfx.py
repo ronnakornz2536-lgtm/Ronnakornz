@@ -1,8 +1,8 @@
 """สังเคราะห์เสียงบรรยากาศสำหรับหนังสั้นสยองขวัญแนวอนิเมะ (ไม่มีพากย์)
 ใช้แค่ numpy + scipy ไม่ต้องโหลดไฟล์เสียงจากที่ไหน
 
-bed (เสียงพื้นยาวตลอดช่วง): lullaby, drone, tension, warm, silence
-sfx (เสียงจุดเดียว): hit, boom, whoosh, riser, heartbeat, creak, stinger,
+bed (เสียงพื้นยาวตลอดช่วง): piano, lullaby, lullaby_broken, drone, tension, warm, silence
+sfx (เสียงจุดเดียว): screech, hit, boom, whoosh, riser, heartbeat, creak, stinger,
                      shimmer, tick, wind_up, breath, glitch
 """
 import numpy as np
@@ -160,7 +160,61 @@ def bed_silence(dur):
     return to_stereo(x)
 
 
-BEDS = {"drone": bed_drone, "tension": bed_tension, "lullaby": bed_lullaby,
+def add_at(buf, x, t):
+    """บวกเสียง x ลงใน buf ที่เวลา t (ตัดส่วนที่เกินท้าย buffer)"""
+    s0 = int(t * SR)
+    m = min(len(x), len(buf) - s0)
+    if m > 0:
+        buf[s0:s0 + m] += x[:m]
+
+
+def piano_note(freq, dur=3.0, vel=1.0):
+    """โน้ตเปียโนสังเคราะห์: harmonic ที่เพี้ยนนิด ๆ (inharmonic) + เสียงค้อนกระทบ"""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    B = 0.0004
+    for k in range(1, 9):
+        fk = freq * k * np.sqrt(1 + B * k * k)
+        if fk > SR / 2.2:
+            break
+        x += (1 / k ** 1.3) * np.sin(2 * np.pi * fk * t) * np.exp(-t * (0.9 + 0.7 * k) * (freq / 440) ** 0.3)
+    x *= np.clip(t / 0.004, 0, 1)
+    x += bandpass(noise(n), 800, 4000) * env_ad(n, 0.001, 0.01) * 0.05
+    return x * vel
+
+
+# คอร์ดเบสมือซ้าย (MIDI) วนทีละห้อง: C - Am - F - G
+PIANO_BASS = [48, 45, 41, 43]
+
+
+def bed_piano(dur, bpm=72):
+    """เพลงกล่อมเปียโนช้า ๆ (ทำนองแต่งเอง) แบบช่วงต้น/ท้ายของคลิปต้นฉบับ"""
+    out = np.zeros(int(dur * SR) + SR * 4)
+    beat = 60 / bpm
+    # มือขวา: ทำนอง LULLABY (C5-C6) เล่นเป็นโน้ตเขบ็ตหนึ่งชั้น
+    pos, i = 0.0, 0
+    while pos < dur:
+        note, beats = LULLABY[i % len(LULLABY)]
+        if note:
+            b = piano_note(440 * 2 ** ((note - 69) / 12), 3.0, 0.8 * RNG.uniform(0.85, 1.0))
+            add_at(out, b, pos)
+        pos += beats * beat * 0.5
+        i += 1
+    # มือซ้าย: เบสเบา ๆ + คอร์ดกระจาย (ราก-ห้า-ทบ-ห้า) ช่วง 170-520 Hz ทุกห้อง
+    bar = 0
+    while bar * 4 * beat < dur:
+        r = PIANO_BASS[bar % len(PIANO_BASS)]
+        for m, off, v in ((r, 0, 0.25), (r + 12, 0, 0.45), (r + 19, 1.0, 0.45), (r + 24, 2.0, 0.42), (r + 19, 3.0, 0.4)):
+            b = piano_note(440 * 2 ** ((m - 69) / 12), 4.0, v)
+            add_at(out, b, (bar * 4 + off) * beat)
+        bar += 1
+    out = out[: int(dur * SR)]
+    out = reverb(out, 2.8, 0.4, 5000)
+    return to_stereo(fade(norm(out, 0.5), 0.05, 0.8), 0.5)
+
+
+BEDS = {"piano": bed_piano, "drone": bed_drone, "tension": bed_tension, "lullaby": bed_lullaby,
         "lullaby_broken": lambda d: bed_lullaby(d, detune=1.0, slow_down=True),
         "warm": bed_warm, "silence": bed_silence}
 
@@ -302,7 +356,19 @@ def sfx_glitch(dur=0.5):
     return to_stereo(lowpass(x, 5000))
 
 
-SFX = {"hit": sfx_hit, "boom": sfx_boom, "whoosh": sfx_whoosh, "riser": sfx_riser,
+def sfx_screech(dur=0.8):
+    """เสียงแหลมกรีดของสัตว์ประหลาด (~1.2 kHz สั่น) แบบที่ได้ยินในฉากต่อสู้ของต้นฉบับ"""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = 1150 + 60 * np.sin(2 * np.pi * 7 * t) + 80 * RNG.standard_normal() * t
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3.01 * ph)
+    x += bandpass(noise(n), 900, 3000) * 0.6
+    x *= env_ad(n, 0.02, dur * 0.5)
+    return to_stereo(norm(reverb(x, 1.2, 0.25), 0.6), 0.6)
+
+
+SFX = {"screech": sfx_screech, "hit": sfx_hit, "boom": sfx_boom, "whoosh": sfx_whoosh, "riser": sfx_riser,
        "heartbeat": sfx_heartbeat, "creak": sfx_creak, "stinger": sfx_stinger,
        "shimmer": sfx_shimmer, "tick": sfx_tick, "wind_up": sfx_wind_up,
        "breath": sfx_breath, "glitch": sfx_glitch}
@@ -327,13 +393,26 @@ def build_track(total, beds, events, out_path, xfade=0.4, master_peak_db=-1.0):
         s = int(a * SR)
         m = min(len(x), n - s)
         mix[s:s + m] += x[:m]
+    mutes = [e for e in events if e["type"] == "mute"]
     for e in events:
+        if e["type"] == "mute":
+            continue
         f = SFX[e["type"]]
         x = (f(e["dur"]) if "dur" in e else f()) * db(e.get("gain", 0))
         s = int(max(0, e["at"]) * SR)
         m = min(len(x), n - s)
         if m > 0:
             mix[s:s + m] += x[:m]
+    # mute: ตัดเสียงทั้งหมดเป็นช่วง ๆ (ความเงียบวูบก่อนแฟลช/ฉากตกใจ) {"type":"mute","at":t,"dur":d}
+    for e in mutes:
+        g = np.ones(n)
+        a0, a1 = int(max(0, e["at"]) * SR), int((max(0, e["at"]) + e.get("dur", 0.5)) * SR)
+        r = int(0.03 * SR)
+        lo = db(e.get("floor_db", -30))  # เหลือเสียงจาง ๆ ไม่ให้เงียบสนิทแบบดิจิทัล
+        g[a0:a1] = lo
+        g[max(0, a0 - r):a0] = np.linspace(1, lo, a0 - max(0, a0 - r))
+        g[a1:a1 + r] = np.linspace(lo, 1, len(g[a1:a1 + r]))
+        mix *= g[:, None]
     mix = mix[: int(total * SR)]
     # limiter แบบง่าย: soft clip แล้วปรับ peak
     mix = np.tanh(mix * 1.2) / np.tanh(1.2)
