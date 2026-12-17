@@ -65,8 +65,8 @@ def leaves(c, t):
                 y + r * math.cos(u) * math.sin(a) + r * .4 * math.sin(u) ** 3 * math.cos(a) * 2) for u in [j / 12 * 6.283 for j in range(12)]]
         g.polygon(pts, fill=(176, 122, 62), outline=K)
 
-def frame(u):
-    """u = วินาทีในบรรทัด"""
+def scene(u):
+    """u = วินาทีในบรรทัด (ฉาก+ตัวละคร ไม่มีคำบรรยาย)"""
     c = BG.copy(); leaves(c, u)
     shake = seg(u, 0.15, 0.3) * (1 - seg(u, 1.0, 1.2))
     look = seg(u, 1.1, 1.5); worry = seg(u, 1.4, 1.7); sink = seg(u, 1.9, 2.9)
@@ -88,6 +88,10 @@ def frame(u):
     hr = hd.rotate(ang, resample=Image.BICUBIC, center=(308, P.NECK_Y))
     c.alpha_composite(hr, (P.OX, int(P.OY + dy + 12 * look + 10 * sink)))
     P.sweat(c, worry, P.OX + 500, P.OY + 190 + dy + 12 * look)
+    return c
+
+def frame(u):
+    c = scene(u)
     # คำบรรยาย + ป้ายยุค
     c.alpha_composite(R.era, (36, 48))
     cap = R.caps[LINE]; p = min(1, u / 0.18)
