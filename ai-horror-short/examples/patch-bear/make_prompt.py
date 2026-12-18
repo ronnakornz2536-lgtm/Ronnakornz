@@ -1,7 +1,7 @@
 import json, re
 OUT = "/home/user/Ronnakornz/ai-horror-short/examples/patch-bear/"
 ROOM = ("a small, sparse child's bedroom at night: a single wooden bed with round knobs on the bedposts against the back wall, "
-        "a square metal air-conditioner vent grille high on the wall above the bed, dark behind its slats, "
+        "a square air-conditioner vent high on the wall above the bed (its metal grille is blown off in the first shot, leaving a dark open hole for the rest of the film), "
         "a window on the left with blue curtains and a starry night sky, a strong diagonal volumetric moonlight beam shining from the window across the room, "
         "a wooden nightstand on the right with a small mushroom-shaped night lamp glowing warm yellow (the only warm light in the room), "
         "a round blue rug on a dark wooden floor, and plain bare dark-blue walls with no posters, no pictures, no clock and no other toys")
@@ -21,12 +21,12 @@ SOUND = ("Sound: one second of eerie silence with a faint hiss at the start; the
 
 # (id, dur, size/camera, action, chars, fx-for-assembly, thai note)
 S = [
- ("s01", 1.5, "Close-up from beside the pillow, the girl's sleeping face in the lower part of the frame, static camera.",
-  "The shadow snake's head hangs down from the darkness above, its two glowing white slit eyes fixed on the sleeping girl; it slowly opens its wide mouth, long white fangs bared just above her face, forked tongue flicking. The girl does not move. Instant dread.",
-  ["girl", "snake"], {"in": "fade", "in_dur": 0.3}, "HOOK: หัวงูห้อยลงมาอ้าปากเขี้ยวเหนือหน้าเด็กทันที"),
- ("s02", 1.0, "Close-up on the snake's open jaws, static camera, small impact shake.",
-  "Two steel knitting needles cut across the frame in a fast X-shaped double slash, leaving two glowing golden slash arcs, and smash the snake's jaw away from the girl; black smoke bursts from the hit. Sudden and violent.",
-  ["snake"], {"shake": {"at": 0.3, "amount": 14, "len": 0.4}}, "เข็มคู่ฟันกากบาทเข้าขากรรไกรงูกระเด็น (ภาพสั่น)"),
+ ("s01", 1.5, "Close-up of the square metal air-conditioner vent grille high on the dark wall, static camera, small impact shake.",
+  "A thin wisp of black smoke leaks between the dark slats; then the grille bursts off the wall with a bang and flies straight at the camera, and a huge black shadow snake shoots out headfirst, glowing white slit eyes and long white fangs, jaws wide open. Sudden and explosive.",
+  ["snake"], {"shake": {"at": 0.6, "amount": 16, "len": 0.5}}, "HOOK: ฝาช่องแอร์ระเบิดหลุดพุ่งเข้ากล้อง งูเงาพุ่งออกมาอ้าปาก"),
+ ("s02", 1.0, "Close-up above the pillow, the girl's sleeping face at the bottom of the frame, static camera, small impact shake.",
+  "The snake's open jaws plunge down toward the sleeping girl; at the last instant two steel knitting needles cut across the frame in a fast X-shaped double slash, leaving two glowing golden slash arcs, and smash the snake's head away; black smoke bursts from the hit. The girl stays asleep.",
+  ["girl", "snake"], {"shake": {"at": 0.3, "amount": 14, "len": 0.4}}, "งูพุ่งลงหาเด็ก เข็มคู่ฟันกากบาทกระแทกหัวงูกระเด็นในวินาทีสุดท้าย"),
  ("s03", 0.8, "Extreme close-up, straight on the patchwork bear's face, static camera.",
   "The patchwork bear's face fills the frame, a knitting needle in each paw crossed in front of it. Its round amber glass bead eye suddenly flares with bright glowing golden light. The golden eye glow is the brightest thing in the dark frame.",
   ["bear"], {"in": "flash"}, "แฟลชขาว: ตาอำพันสว่างวาบ เข็มคู่ไขว้หน้า"),
@@ -52,7 +52,7 @@ S = [
   "The snake flees fast up the wall toward the air-conditioner vent; the patchwork bear runs straight up the wall after it, slashing nonstop with both needles as it climbs, dozens of glowing golden slash arcs crisscrossing the wall, chunks of black smoke flying off the snake. Rapid slash flurry with glowing golden slash arcs, sparks and embers.",
   ["bear", "snake"], {}, "สู้ 3 บนผนัง: งูหนีขึ้นช่องแอร์ หมีวิ่งขึ้นผนังไล่ฟันไม่หยุด รอยฟันขาวไขว้เต็มผนัง"),
  ("s11", 2.2, "Medium shot at the air vent high on the wall, slightly low angle, static camera.",
-  "The snake's head is half inside the vent slats; the bear braces against the wall, hooks a needle into the snake and rips it back out, then both fall away from the wall while the bear keeps slashing in mid-air. Rapid slash flurry with glowing golden slash arcs, sparks and embers.",
+  "The snake's head is already half inside the dark open vent hole; the bear braces against the wall, hooks a needle into the snake and rips it back out, then both fall away from the wall while the bear keeps slashing in mid-air. Rapid slash flurry with glowing golden slash arcs, sparks and embers.",
   ["bear", "snake"], {}, "หัวงูมุดช่องแอร์ หมีเกี่ยวกระชากออกมา ร่วงลงพร้อมฟันกลางอากาศ"),
  ("s12", 1.5, "Full shot, very low hero angle looking up, static camera.",
   "The patchwork bear lands on top of the snake's coiled body on the floor and raises both knitting needles high in an X above its head, its amber eye glowing gold, stuffing spilling from its shoulder. Heroic silhouette against the moonlight beam.",
@@ -69,8 +69,8 @@ S = [
  ("s16", 3.0, "Medium close-up, eye level beside the bed, static camera.",
   "The girl sleeps peacefully on her side, now hugging the patchwork bear under her arm; the mushroom lamp glows warmly on the nightstand behind her. Only gentle breathing; the blanket rises and falls slightly. Soft and calm; the danger is gone.",
   ["girl", "bear"], {"in": "black", "in_dur": 0.8}, "สงบ: เด็กหลับกอดหมี"),
- ("s17", 3.5, "Close-up, low angle from the pillow looking up at the air-conditioner vent high on the wall, the patchwork bear's head blurred in the foreground at the bottom of the frame, static camera.",
-  "In the darkness behind the vent slats, pairs of glowing white slit eyes slowly open one after another, many of them, crowded behind the grille. At about the 33-second mark, in the foreground, the patchwork bear's amber eye lights up gold again and stays glowing until the end. Cold and creepy; the golden eye glow is the final image.",
+ ("s17", 3.5, "Close-up, low angle from the pillow looking up at the dark open air-conditioner vent hole high on the wall, the patchwork bear's head blurred in the foreground at the bottom of the frame, static camera.",
+  "Deep in the darkness inside the open vent hole, pairs of glowing white slit eyes slowly open one after another, many of them, crowded inside the duct. At about the 33-second mark, in the foreground, the patchwork bear's amber eye lights up gold again and stays glowing until the end. Cold and creepy; the golden eye glow is the final image.",
   ["bear", "snake"], {"out": "fade", "out_dur": 0.25}, "หักมุม: หลังช่องแอร์มีตางูลืมขึ้นอีกหลายคู่ — ตาทองของหมีสว่างค้างจนจบ"),
 ]
 NAMES = {"girl": "The girl", "bear": "The patchwork bear", "snake": "The shadow snake"}
@@ -86,7 +86,7 @@ assert abs(total - 35.0) < 1e-6, total
 
 head = (f"A 35-second wordless anime horror short film in {len(S)} shots with hard cuts. Setting for every shot: {ROOM}. "
         f"Style for every shot: {STYLE}. Keep the characters, the room and the lighting exactly the same in every shot. "
-        "Every shot uses a static camera unless stated. The girl never appears in the fight shots. "
+        "Every shot uses a static camera unless stated. The girl never appears in the fight shots after shot 2. "
         "Every fight shot is fast, high-impact anime sword-fight action like a top-tier TV anime battle: a rapid flurry of slashes where each swing leaves a big glowing golden crescent slash arc (warm gold, contrasting with the cobalt-blue scene), showers of sparks and glowing embers in the air, radial speed lines, smeared motion blur, afterimages and a bright flash on every hit.")
 chars = "Characters (identical in every shot): " + " ".join(f"{NAMES[k]} is {v}." for k, v in CH.items())
 lines = []
@@ -107,14 +107,13 @@ NEG = ("3D render, CGI, realistic, photorealistic, live action, storybook illust
        "the girl waking up or opening her eyes, the girl in the fight shots, distorted face, morphing faces, flickering colors, dialogue, voices")
 IMGSTYLE = ("Anime screenshot, modern Japanese TV anime key frame, high-budget 2020s anime movie look, cel shading with clean thin lineart, softly painted background, "
             "saturated deep cobalt-blue monochrome palette, high contrast with deep shadows, soft bloom around light sources, subtle film grain, 16:9 widescreen. "
-            "Setting: a small, sparse child's bedroom at night with plain bare dark-blue walls, a square metal air-conditioner vent grille high on the wall, "
+            "Setting: a small, sparse child's bedroom at night with plain bare dark-blue walls, a square air-conditioner vent high on the wall, "
             "cold moonlight from a window, and a small mushroom-shaped night lamp glowing warm yellow.")
-FIRST = ("Close-up from beside a white pillow: a small 6-year-old girl with long black hair in two loose braids and a simple clean anime face, wearing light blue pajamas, "
-         "sleeps peacefully on her side in the lower part of the frame. From the darkness above, the head of a huge snake made of black shadow smoke with fuzzy wispy edges "
-         "hangs down toward her, two glowing white slit eyes, its wide mouth just starting to open to show two long curved white fangs, just above her face. "
-         "Cold blue moonlight on her face. Instant dread. ") + IMGSTYLE
-LAST = ("Close-up, low angle from a pillow looking up at a square metal air-conditioner vent grille high on a dark-blue bedroom wall. "
-        "In the darkness behind the vent slats, many pairs of glowing white slit snake eyes are open, crowded behind the grille. "
+FIRST = ("Close-up of a square metal air-conditioner vent grille high on a plain dark-blue bedroom wall at night, its slats dark. "
+         "A thin wisp of black smoke is just beginning to leak out between the slats; faint glowing white slit eyes are barely visible in the darkness behind the grille. "
+         "Cold moonlight across the wall. No people, no other objects. Quiet, ominous, the moment before something bursts out. ") + IMGSTYLE
+LAST = ("Close-up, low angle from a pillow looking up at a dark, open square air-conditioner vent hole high on a dark-blue bedroom wall, its grille missing. "
+        "Deep in the darkness inside the vent hole, many pairs of glowing white slit snake eyes are open, crowded inside the duct. "
         "At the bottom of the frame in the foreground, slightly out of focus, the head of an old patchwork teddy bear sewn from mismatched brown corduroy, faded denim and cream felt patches "
         "with thick stitched seams, one small black button eye and one round amber glass bead eye glowing bright gold, the brightest thing in the frame. "
         "Cold, creepy, very dark frame. ") + IMGSTYLE
@@ -129,7 +128,7 @@ md = f"""# หมีปะชุน (Patchwork Bear) — prompt ทั้งเ�
 เปิดเรื่องด้วย hook 1.5 วิ แล้วเข้าฉากสู้ทันที — ช่วงต่อสู้ ~{fight:.1f} วิ (วิที่ 1.5–26.9) เทียบกับเรื่องแมว ~16 วิ
 สู้หลายที่: พื้น → ผนัง → ช่องแอร์ → ร่วงลงพื้น · ทุกช็อตแอ็กชันสั่งรอยฟันสีขาว (slash trail), speed lines, ภาพติดตา
 
-**เรื่องย่อ:** เปิดมางูเงาจากช่องแอร์ห้อยหัวลงมาอ้าปากเหนือหน้าเด็กหญิงที่หลับอยู่ทันที — เข็มนิตติ้งคู่ฟันกากบาทกระแทกขากรรไกร
+**เรื่องย่อ:** เปิดมาฝาช่องแอร์ระเบิดหลุดพุ่งเข้ากล้อง งูเงาพุ่งออกมาจะงับเด็กหญิงที่หลับอยู่ — วินาทีสุดท้ายเข็มนิตติ้งคู่ฟันกากบาทกระแทกหัวงูกระเด็น
 ตุ๊กตาหมีปะชุนตาอำพันวาบ แล้วฟันรัว ๆ ไล่จากพื้น ขึ้นผนัง ถึงช่องแอร์ จนงูแตกเป็นควันตามรอยฟัน — แต่หลังช่องแอร์ยังมีตางูลืมขึ้นอีกหลายคู่
 
 ## ลำดับช็อต
