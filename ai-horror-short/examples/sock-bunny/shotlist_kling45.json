@@ -1,0 +1,230 @@
+{
+  "name": "sock_bunny_kling45",
+  "title": "กระต่ายถุงเท้า (Sock Bunny)",
+  "logline": "ตุ๊กตากระต่ายถุงเท้าสู้แมงมุมเงายักษ์ด้วยกรรไกรตัดผ้า จากพื้นถึงเพดาน เพื่อปกป้องเด็กชายที่หลับอยู่ — แต่บนเพดานยังมีอีกเต็มไปหมด",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "interpolate": true,
+  "on_twos": false,
+  "grade": "none",
+  "bloom": 0.2,
+  "grain": 3,
+  "vignette": false,
+  "delogo": {
+    "ref": [
+      848,
+      480
+    ],
+    "boxes": [
+      [
+        17,
+        17,
+        36,
+        36
+      ],
+      [
+        683,
+        444,
+        150,
+        25
+      ]
+    ]
+  },
+  "audio": {
+    "mode": "source"
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "dur": 1.5,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "subtle",
+      "note": "HOOK: ขาแมงมุมจ่อเหนือหน้าเด็กทันทีตั้งแต่เฟรมแรก",
+      "in": "fade",
+      "in_dur": 0.3
+    },
+    {
+      "id": "s02",
+      "dur": 1.0,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "กรรไกรตัดเส้นใยขาด (ภาพสั่น)",
+      "shake": {
+        "at": 0.35,
+        "amount": 14,
+        "len": 0.4
+      }
+    },
+    {
+      "id": "s03",
+      "dur": 0.8,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "subtle",
+      "note": "แฟลชขาว: ตากระดุมแดงสว่างวาบ",
+      "in": "flash"
+    },
+    {
+      "id": "s04",
+      "dur": 3.5,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "สู้ 1: แมงมุมตกพื้น กระต่ายกระโดดลงมาฟันหน้า ควันดำพุ่ง"
+    },
+    {
+      "id": "s05",
+      "dur": 1.2,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "Close: ขาแมงมุมแทงลง กระต่ายเอากรรไกรรับ ไถลถอยหลัง",
+      "shake": {
+        "at": 0.3,
+        "amount": 14,
+        "len": 0.4
+      }
+    },
+    {
+      "id": "s06",
+      "dur": 1.0,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "กระต่ายหมุนตัวฟันขาแมงมุมขาด 2 ขา แตกเป็นควัน"
+    },
+    {
+      "id": "s07",
+      "dur": 3.5,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "สู้ 2: โดนปัดกระแทกผนัง เด้งกลับมาสไลด์ลอดใต้ท้องแมงมุมฟัน"
+    },
+    {
+      "id": "s08",
+      "dur": 1.2,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "ใยรัดแขนตรึงพื้น กระต่ายตัดหลุด"
+    },
+    {
+      "id": "s09",
+      "dur": 1.0,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "ECU: เขี้ยวพุ่งเข้าหากล้อง กรรไกรค้ำเขี้ยวไว้",
+      "shake": {
+        "at": 0.15,
+        "amount": 16,
+        "len": 0.5
+      }
+    },
+    {
+      "id": "s10",
+      "dur": 4.0,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "สู้ 3 บนผนัง-เพดาน: กระต่ายเกาะหลังแทงซ้ำ ๆ แมงมุมสะบัดกระแทกเพดาน"
+    },
+    {
+      "id": "s11",
+      "dur": 2.2,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "โดนสะบัดหล่น คว้าเส้นใยแกว่งกลับขึ้นไป"
+    },
+    {
+      "id": "s12",
+      "dur": 1.5,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "subtle",
+      "note": "มุมฮีโร่: ยืนบนหัวแมงมุมบนเพดาน ชูกรรไกร"
+    },
+    {
+      "id": "s13",
+      "dur": 3.5,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "ร่วงกระแทกพื้น ปักกรรไกรลงหัว ขาดิ้นแล้วหด",
+      "shake": {
+        "at": 0.4,
+        "amount": 16,
+        "len": 0.5
+      }
+    },
+    {
+      "id": "s14",
+      "dur": 1.0,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "แมงมุมระเบิดเป็นควันดำ",
+      "shake": {
+        "at": 0.1,
+        "amount": 12,
+        "len": 0.4
+      }
+    },
+    {
+      "id": "s15",
+      "dur": 0.8,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "subtle",
+      "note": "ยืนลำพัง หูขาด ตาหรี่ (impact frame + เฟดดำ)",
+      "impact": {
+        "at": 0.0,
+        "dur": 0.12
+      },
+      "out": "fade",
+      "out_dur": 0.3
+    },
+    {
+      "id": "s16",
+      "dur": 3.0,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "subtle",
+      "note": "สงบ: เด็กหลับกอดกระต่าย",
+      "in": "black",
+      "in_dur": 0.8
+    },
+    {
+      "id": "s17",
+      "dur": 3.5,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "subtle",
+      "note": "หักมุม: ตาแมงมุมเล็ก ๆ ลืมขึ้นเต็มเพดาน — ตาแดงกระต่ายสว่างค้างจนจบ",
+      "out": "fade",
+      "out_dur": 0.25
+    }
+  ]
+}
