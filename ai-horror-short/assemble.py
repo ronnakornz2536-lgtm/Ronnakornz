@@ -99,6 +99,10 @@ def shot_filter(s, W, H, fps, cfg):
     if speed != 1.0:
         f.append(f"setpts=PTS/{speed}")
     f.append(f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1")
+    # interpolate: สร้างเฟรมแทรกให้ลื่น (เช่น 24 -> 60fps) ทำที่ความละเอียดต้นทาง ก่อนย่อ/ขยาย
+    # ช้ามากบนเครื่องไม่มี GPU และฉากขยับเร็วอาจเห็นภาพบิด — ตั้งปิดต่อช็อตได้ด้วย "interpolate": false
+    if s.get("interpolate", cfg.get("interpolate", False)):
+        f.insert(len(f) - 1, f"minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1")
     f.append(f"fps={fps}")
     # กล้องดันเข้าช้า ๆ (push) หรือถอยออก (pull) — ช่วยให้ภาพนิ่ง/คลิปนิ่งดูมีชีวิต
     push = s.get("push", 0.0)

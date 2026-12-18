@@ -4,9 +4,9 @@
   "logline": "ตุ๊กตาแมวไหมพรมเก่า ๆ ที่ตกอยู่บนพื้น ลุกขึ้นมาสู้กับก้อนหมึกดำที่คลานออกจากใต้เตียง ด้วยไม้ถักกับด้ายไหมพรม เพื่อปกป้องเด็กหญิงที่หลับอยู่ — แต่ใต้เตียงยังมีอีก",
   "width": 1920,
   "height": 1080,
-  "fps": 30,
+  "fps": 60,
   "grade": "none",
-  "on_twos": true,
+  "on_twos": false,
   "bloom": 0.2,
   "grain": 3,
   "vignette": false,
@@ -71,7 +71,7 @@
       "dur": 1.1,
       "file": "clips/kling45_draft.mp4",
       "motion": "action",
-      "blur": true,
+      "blur": false,
       "shake": {
         "at": 0.5,
         "amount": 16,
@@ -100,7 +100,7 @@
       "dur": 5.98,
       "file": "clips/kling45_draft.mp4",
       "motion": "action",
-      "blur": true,
+      "blur": false,
       "note": "Wide ฉากต่อสู้: แมวกับหมึกกลิ้งไปบนเตียงและพื้น ภาพเบลอแรง (ตั้งใจ) — 2 วินาทีท้ายเสียงเงียบลง (ตามต้นฉบับ)",
       "image_prompt": "Wide shot of the bedroom: CAT and the INK creature locked in a struggle on the floor beside the bed, black ink splashing, GIRL still asleep in bed, moonlight beam.",
       "video_prompt": "The doll and the ink creature wrestle and tumble across the floor, ink splattering.",
@@ -135,7 +135,7 @@
       "dur": 1.56,
       "file": "clips/kling45_draft.mp4",
       "motion": "action",
-      "blur": true,
+      "blur": false,
       "shake": {
         "at": 1.15,
         "amount": 12,
@@ -210,5 +210,6 @@
         25
       ]
     ]
-  }
+  },
+  "interpolate": true
 }
