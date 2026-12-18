@@ -16,7 +16,7 @@ SPIDER = ("a huge spider made of thick black shadow smoke with fuzzy flame-like 
           "it spins sticky black shadow webs")
 CH = {"boy": BOY, "bunny": BUNNY, "spider": SPIDER}
 SOUND = ("Sound: one second of eerie silence with a faint hiss at the start; then heavy impacts, scissor clangs, fabric tearing, "
-         "spider hisses and screeches through the fight; silence on the black screen; the music box returns softly over the calm shot; "
+         "spider hisses and screeches through the fight; silence on the black screen; a soft music-box lullaby plays over the calm shot; "
          "it stops, and the film ends on a quiet creepy hiss. No dialogue, no voices.")
 
 # (id, dur, size/camera, action, chars, fx-for-assembly, thai note)

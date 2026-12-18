@@ -40,7 +40,7 @@
 3. เฟรมแรก/เฟรมจบ: เจนภาพนิ่งจากหัวข้อ 🖼️ ด้านล่าง ส่งมาให้ผมเลือกก่อน แล้วใส่ช่อง start frame / end frame
 4. Negative prompt (ถ้ามีช่อง) อยู่ด้านล่าง
 
-## ⭐ Prompt หลัก (ก๊อปทั้งก้อน · 8,214 ตัวอักษร)
+## ⭐ Prompt หลัก (ก๊อปทั้งก้อน · 8,216 ตัวอักษร)
 ```
 A 35-second wordless anime horror short film in 17 shots with hard cuts. Setting for every shot: a small, sparse child's bedroom at night: a single wooden bed with round knobs on the bedposts against the back wall, a window on the left with blue curtains and a starry night sky, a strong diagonal volumetric moonlight beam shining from the window across the room, a wooden nightstand on the right with a small star-shaped night lamp glowing warm yellow (the only warm light in the room) that projects tiny star patterns onto the ceiling, a round blue rug on a dark wooden floor, and plain bare dark-blue walls with no posters, no pictures, no clock and no other toys. Style for every shot: Japanese 2D anime film look, like a high-budget 2020s anime movie: cel-shaded characters with clean thin lineart, softly painted backgrounds, a saturated deep cobalt-blue monochrome palette, high contrast with deep shadows, soft bloom around light sources, subtle film grain, 16:9 widescreen. Keep the characters, the room and the lighting exactly the same in every shot. Every shot uses a static camera unless stated. The boy never appears in the fight shots.
 
@@ -82,7 +82,7 @@ Characters (identical in every shot): The boy is a small 7-year-old boy with mes
 
 [31.5s–35.0s] Shot 17: Close-up, low angle from the pillow looking up at the ceiling, the sock bunny's head blurred in the foreground at the bottom of the frame, static camera. Among the tiny projected stars on the dark ceiling, small glowing white spider eyes slowly open one after another, many of them, hidden between the stars. At about the 33-second mark, in the foreground, the sock bunny's red button eye lights up again and stays glowing until the end. Cold and creepy; the red eye glow is the final image.
 
-Sound: one second of eerie silence with a faint hiss at the start; then heavy impacts, scissor clangs, fabric tearing, spider hisses and screeches through the fight; silence on the black screen; the music box returns softly over the calm shot; it stops, and the film ends on a quiet creepy hiss. No dialogue, no voices.
+Sound: one second of eerie silence with a faint hiss at the start; then heavy impacts, scissor clangs, fabric tearing, spider hisses and screeches through the fight; silence on the black screen; a soft music-box lullaby plays over the calm shot; it stops, and the film ends on a quiet creepy hiss. No dialogue, no voices.
 ```
 
 ## Negative prompt
