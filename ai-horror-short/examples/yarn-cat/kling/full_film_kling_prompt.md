@@ -4,7 +4,57 @@
 
 > ⚠️ เจนทั้งเรื่องทีเดียวเสี่ยงกว่าทีละช็อต: ถ้าช็อตไหนเพี้ยน (หน้าตาตัวละครเปลี่ยน, กล้องเลื่อน) ต้องเจนใหม่ทั้งก้อน
 
-## ภาพอ้างอิงที่ใส่ได้ (ถ้าแอปให้ใส่)
+---
+## ⭐ Kling 4.5 — ใช้ส่วนนี้ (เจนทั้งเรื่องในครั้งเดียว)
+ข้อมูล Kling 4.5 จากเว็บรีวิว/ตัวแทนขาย (ผมเปิดเว็บ kling.ai ตรง ๆ จากเครื่องนี้ไม่ได้ — ถ้าในแอปต่างจากนี้ ให้ยึดตามแอป):
+- เจนได้ 3–45 วิ ทีละ 1 วิ และเล่าเป็นหลายช็อตในคลิปเดียวได้ → เรื่องนี้ 35 วิ ลงในครั้งเดียว
+- **ใส่ภาพอ้างอิงตัวละครไม่ได้** (ได้แค่เฟรมแรก/เฟรมสุดท้าย) → หน้าตาตัวละครต้องพึ่งตัวหนังสือล้วน prompt ด้านล่างจึงเขียนรายละเอียดตัวละครแบบละเอียด
+- มีโหมด **Draft (480p)** ราคาถูกกว่า ไว้เช็กจังหวะ/การตัดช็อตก่อนเจนตัวจริง
+
+### ตั้งค่า
+1. โมเดล Kling 4.5 · สัดส่วน **16:9** · ความยาว **35 วิ**
+2. **เจน Draft 480p ก่อน 1 ครั้ง** แล้วส่งมาให้ผมตรวจ (ลุค, ตัวละครคงที่ไหม, ช็อตครบ 12 ไหม, ตัดตรงเวลาไหม) ผ่านแล้วค่อยเจน 1080p
+3. **ไม่ต้องใส่เฟรมแรก** — `s02_first_frame.png` เป็นภาพของช็อต 2 ถ้าใส่เป็นเฟรมแรก ช็อต 1 จะกลายเป็นภาพห้องกว้างแทนมือหมึกใต้เตียง
+4. เสียง: ปิดได้ก็ปิด (ไม่ปิดก็ได้ ผมตัดทิ้งแล้วใส่เสียงของเราเอง)
+5. ถ้ามีช่อง Negative prompt ใส่ตัวที่อยู่ด้านล่าง (ไม่มีช่องก็ไม่เป็นไร prompt หลักห้ามโปสเตอร์/ของเล่นไว้แล้ว)
+
+### Prompt (ก๊อปทั้งก้อน · 7,207 ตัวอักษร)
+ถ้าแอปบอกว่ายาวเกิน ให้ส่งข้อความ error มา ผมจะย่อให้
+
+```
+A 35-second wordless anime horror short film in 12 shots with hard cuts, no dialogue. Setting for every shot: a small, sparse child's bedroom at night: a single wooden bed with round knobs on the bedposts against the back wall, a window on the left with blue curtains and a starry night sky, a strong diagonal volumetric moonlight beam shining from the window across the room, a wooden nightstand on the right with a crescent-moon lamp glowing warm yellow (the only warm light in the room), a round blue rug on a dark wooden floor, and plain bare dark-blue walls with no posters, no pictures, no clock and no other toys. Style for every shot: Japanese 2D anime film look, like a high-budget 2020s anime movie: cel-shaded characters with clean thin lineart, softly painted backgrounds, a saturated deep cobalt-blue monochrome palette, high contrast with deep shadows, soft bloom around light sources, limited anime animation with held poses (animated on twos), subtle film grain, 16:9 widescreen. Keep the three characters, the room and the lighting exactly the same in every shot. Every shot uses a static camera unless stated.
+
+Characters (identical in every shot): The girl is a small 6-year-old girl with a short black bob haircut and straight blunt bangs, a simple clean anime face, wearing light blue long-sleeve pajamas, sleeping on her side on a white pillow under a light blue blanket. The cat doll is a 30 cm crocheted cream-colored wool cat doll with visible knit stitch texture, pink inner ears, one round green glass marble eye and one black embroidered X-stitch eye, a tiny pink stitched nose, thin stitched whiskers, a red yarn bow tied around its neck, a blue square patch sewn on its chest, a brown patch on the side of its head, a dark grey patch on one leg, and a loose red yarn tail. The ink creature is a tall creature made of thick black ink smoke with fuzzy flame-like edges that wisp and dissolve into the air, long thin spider-like arms ending in sharp black claws, exactly two large round white eyes with small black pupils, and a wide grin full of thin white needle teeth; no other facial features.
+
+[00.0s–02.3s] Shot 1: Close-up at floor level, low angle, almost on the floor, looking under the edge of the bed, static camera. Almost the whole frame is in deep shadow. From the darkness under the bed, a long thin black ink-smoke hand with spider-like fingers and sharp claws creeps out onto the wooden floorboards. The fingers slowly spread and slide forward a few centimeters; the smoky edges flicker slightly. Only the fingertips are rim-lit by the faint warm glow of the moon lamp off-screen. Quiet, ominous.
+
+[02.3s–07.3s] Shot 2: Wide shot of the whole room, slightly low angle from the floor near the rug, the cat doll large in the left foreground, static camera with an extremely slow push-in. The girl sleeps in the bed. The ink creature has risen behind the bed and arches over her, its long arms gripping the bed frame. The cat doll lies limp on its side on the round rug in the left foreground, its face toward the camera, lifeless. Only the ink creature moves: it slowly lowers its head toward the sleeping girl and its claws tighten on the bed frame. The girl and the cat doll stay completely still. Moonlight beam crosses the room; the moon lamp glows warm on the nightstand. Tense, silent.
+
+[07.3s–09.3s] Shot 3: Close-up, from beside the pillow, the girl's sleeping face in the lower part of the frame, static camera. The ink creature's wide grin of thin white needle teeth hangs just above the girl's peaceful sleeping face. A single drop of black ink slowly stretches from one tooth; the mouth opens slightly wider. The girl does not move. Cold blue moonlight on her face. Dead silence before the attack.
+
+[09.3s–10.4s] Shot 4: Close shot, over the girl's sleeping head, static camera, small impact shake. The cat doll's lumpy knitted paw punches up into frame from the bottom edge and hits the ink creature's needle-tooth jaw. One fast, hard punch that knocks the jaw upward, with smeared motion blur on the paw. Sudden and violent after the silence.
+
+[10.4s–11.2s] Shot 5: Extreme close-up, straight on the cat doll's face, static camera. The cat doll holds the ink creature's jaw open with both paws, its face filling the frame. Its green glass marble eye suddenly flares with bright glowing green light; nothing else moves. The green eye glow is the brightest thing in the dark frame.
+
+[11.2s–17.2s] Shot 6: Wide shot, eye level from across the room, static camera. The cat doll and the ink creature fight on the wooden floor beside the bed. They wrestle and tumble across the floor: the doll clings to the creature's arm, the creature thrashes and slams it down, the doll jumps back on, black ink splatters onto the floor. Fast smeared anime action with heavy motion blur and short impactful hits. The girl keeps sleeping in the bed, undisturbed. Moonlight beam over the fight; chaotic but readable.
+
+[17.2s–19.2s] Shot 7: Full shot, very low hero angle from behind the cat doll, looking up, static camera. The cat doll stands on the round rug with its back to the camera, holding a long wooden knitting needle like a spear, a loose red yarn trailing from its paw. The ink creature looms, out of focus, in the background. The doll tightens its grip on the knitting needle; the red yarn sways slightly. Heroic silhouette against the moonlight beam.
+
+[19.2s–22.9s] Shot 8: Medium shot, slightly high angle beside the bed, static camera. The ink creature is pinned flat on the wooden floor, wrapped tightly in red yarn, with the long knitting needle stuck through it into the floorboards; its two white eyes are wide open. The cat doll stands over it, its green marble eye glowing. The tied creature twitches and struggles weakly against the red yarn; the doll holds still. Victory, but still tense.
+
+[22.9s–24.5s] Shot 9: Medium shot, eye level, static camera, small impact shake. The ink creature is collapsing on the floor next to the cat doll. It melts quickly into a spreading puddle of black ink, wisps of black smoke rising, with smeared motion blur. The moonlight catches the rising smoke.
+
+[24.5s–25.3s] Shot 10: Medium shot, eye level, static camera. The cat doll stands alone at the edge of the black ink puddle on the floor. Its glowing green eye slowly dims; the doll sways as if about to fall. Quiet aftermath.
+
+[25.3s–26.2s] Black screen.
+
+[26.2s–30.2s] Shot 11: Medium close-up, eye level beside the bed, static camera. The girl sleeps peacefully on her side, now hugging the cat doll under her arm; the moon lamp glows warmly on the nightstand behind her. Only gentle breathing; the blanket rises and falls slightly. Soft, calm, warm-cool contrast; the danger is gone.
+
+[30.2s–34.7s] Shot 12: Close-up, low angle from the pillow, looking across the edge of the bed toward the dark floor; the cat doll's head blurred in the foreground, static camera. In the darkness beyond the bed edge, several thin black ink fingers curl up over the edge of the mattress. More ink fingers slowly creep up over the edge; then, in the foreground, the cat doll's green marble eye slowly lights up again. Cold and creepy; the green eye glow is the final image.
+```
+
+---
+## (สำหรับ Kling เวอร์ชันอื่น) ภาพอ้างอิงที่ใส่ได้ (ถ้าแอปให้ใส่)
 - `ref_cat.png`, `ref_ink.png`, `ref_girl.png` = ตัวละคร · `s02_first_frame.png` = ลุค/ห้อง/แสง
 
 ## ตั้งค่า
@@ -17,7 +67,7 @@
 ```
 
 ---
-## แบบ A — prompt ก้อนเดียวทั้งเรื่อง
+## แบบ A — prompt ก้อนเดียว (เวอร์ชันยาว ใส่รายละเอียดตัวละครซ้ำทุกช็อต — สำรอง)
 ใช้เมื่อแอปรองรับคลิปยาว ~35 วิ และหลายช็อตในครั้งเดียว (Kling 3.0 ทำได้แค่ 15 วิ/6 ช็อต → ใช้แบบ B)
 
 ```
