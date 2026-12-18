@@ -1,0 +1,230 @@
+{
+  "name": "patch_bear_kling45",
+  "title": "หมีปะชุน (Patchwork Bear)",
+  "logline": "ตุ๊กตาหมีปะชุนฟันรัวด้วยเข็มนิตติ้งคู่ สู้งูเงาที่ไหลออกจากช่องแอร์ เพื่อปกป้องเด็กหญิงที่หลับอยู่ — แต่หลังช่องแอร์ยังมีอีก",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "interpolate": true,
+  "on_twos": false,
+  "grade": "none",
+  "bloom": 0.2,
+  "grain": 3,
+  "vignette": false,
+  "delogo": {
+    "ref": [
+      848,
+      480
+    ],
+    "boxes": [
+      [
+        17,
+        17,
+        36,
+        36
+      ],
+      [
+        683,
+        444,
+        150,
+        25
+      ]
+    ]
+  },
+  "audio": {
+    "mode": "source"
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "dur": 1.5,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "subtle",
+      "note": "HOOK: หัวงูห้อยลงมาอ้าปากเขี้ยวเหนือหน้าเด็กทันที",
+      "in": "fade",
+      "in_dur": 0.3
+    },
+    {
+      "id": "s02",
+      "dur": 1.0,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "เข็มคู่ฟันกากบาทเข้าขากรรไกรงูกระเด็น (ภาพสั่น)",
+      "shake": {
+        "at": 0.3,
+        "amount": 14,
+        "len": 0.4
+      }
+    },
+    {
+      "id": "s03",
+      "dur": 0.8,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "subtle",
+      "note": "แฟลชขาว: ตาอำพันสว่างวาบ เข็มคู่ไขว้หน้า",
+      "in": "flash"
+    },
+    {
+      "id": "s04",
+      "dur": 3.5,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "สู้ 1: หมีกระโดดลงฟันรัวซ้ายขวา ๆ ใส่ลำตัวงู ควันพุ่งทุกแผล"
+    },
+    {
+      "id": "s05",
+      "dur": 1.2,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "Close: ปัดเขี้ยวด้วยเข็มหนึ่ง ฟันสวนด้วยอีกเข็ม รัว ๆ",
+      "shake": {
+        "at": 0.3,
+        "amount": 14,
+        "len": 0.4
+      }
+    },
+    {
+      "id": "s06",
+      "dur": 1.0,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "หมุนตัวเป็นลูกข่างฟันรอบตัว ลำตัวงูขาดหลายท่อน ควันระเบิด"
+    },
+    {
+      "id": "s07",
+      "dur": 3.5,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "สู้ 2: โดนหางฟาดชนผนัง ถีบผนังพุ่งกลับฟันทะลุไปมาเร็วขึ้นเรื่อย ๆ"
+    },
+    {
+      "id": "s08",
+      "dur": 1.2,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "งูรัด ตะเข็บปริ นุ่นทะลัก หมีฟันรัวจากข้างในจนขดขาด"
+    },
+    {
+      "id": "s09",
+      "dur": 1.0,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "ECU: ปากงูพุ่งเข้ากล้อง เข็มคู่ไขว้รับไว้",
+      "shake": {
+        "at": 0.15,
+        "amount": 16,
+        "len": 0.5
+      }
+    },
+    {
+      "id": "s10",
+      "dur": 4.0,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "สู้ 3 บนผนัง: งูหนีขึ้นช่องแอร์ หมีวิ่งขึ้นผนังไล่ฟันไม่หยุด รอยฟันขาวไขว้เต็มผนัง"
+    },
+    {
+      "id": "s11",
+      "dur": 2.2,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "หัวงูมุดช่องแอร์ หมีเกี่ยวกระชากออกมา ร่วงลงพร้อมฟันกลางอากาศ"
+    },
+    {
+      "id": "s12",
+      "dur": 1.5,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "subtle",
+      "note": "มุมฮีโร่: ยืนบนขดงู ชูเข็มคู่ไขว้เป็น X ตาทองเรือง"
+    },
+    {
+      "id": "s13",
+      "dur": 3.5,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "ฟันรัวสุดท้ายจนเข็มเบลอเป็นแสงขาว แล้วปักเข็มคู่ทะลุหัวงู",
+      "shake": {
+        "at": 0.4,
+        "amount": 16,
+        "len": 0.5
+      }
+    },
+    {
+      "id": "s14",
+      "dur": 1.0,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "action",
+      "note": "งูแตกตามรอยฟันทุกเส้นเป็นควัน เข็มคู่ยังปักพื้น",
+      "shake": {
+        "at": 0.1,
+        "amount": 12,
+        "len": 0.4
+      }
+    },
+    {
+      "id": "s15",
+      "dur": 0.8,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "subtle",
+      "note": "หมียืนลำพัง ไหล่ขาด ตาหรี่ (impact frame + เฟดดำ)",
+      "impact": {
+        "at": 0.0,
+        "dur": 0.12
+      },
+      "out": "fade",
+      "out_dur": 0.3
+    },
+    {
+      "id": "s16",
+      "dur": 3.0,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "subtle",
+      "note": "สงบ: เด็กหลับกอดหมี",
+      "in": "black",
+      "in_dur": 0.8
+    },
+    {
+      "id": "s17",
+      "dur": 3.5,
+      "file": "clips/kling45_draft.mp4",
+      "start": null,
+      "end": null,
+      "motion": "subtle",
+      "note": "หักมุม: หลังช่องแอร์มีตางูลืมขึ้นอีกหลายคู่ — ตาทองของหมีสว่างค้างจนจบ",
+      "out": "fade",
+      "out_dur": 0.25
+    }
+  ]
+}
