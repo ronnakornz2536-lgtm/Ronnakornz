@@ -51,6 +51,16 @@ def probe_dur(path):
         return None
 
 
+def probe_wh(path):
+    try:
+        o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                            "stream=width,height", "-of", "csv=p=0", path],
+                           capture_output=True, text=True).stdout.strip().split(",")
+        return int(o[0]), int(o[1])
+    except Exception:
+        return None
+
+
 def timeline(shots):
     """คืน [(shot, start_ของช็อต, gap_ดำก่อนหน้า)] และความยาวรวม"""
     t, out = 0.0, []
@@ -75,6 +85,17 @@ def shot_filter(s, W, H, fps, cfg):
     dur = s["dur"]
     speed = s.get("speed", 1.0)
     f = []
+    # ลบลายน้ำ: cfg["delogo"] = {"ref": [w, h], "boxes": [[x, y, w, h], ...]} พิกัดตามขนาด ref
+    # (ย่อ/ขยายตามขนาดคลิปจริงอัตโนมัติ) ใช้ได้ดีบนพื้นมืด/เรียบ บนลายละเอียดจะเห็นรอยเบลอเล็กน้อย
+    dl = s.get("delogo", cfg.get("delogo"))
+    if dl and s.get("_src_wh"):
+        sw, sh_ = s["_src_wh"]
+        rw, rh = dl.get("ref", [sw, sh_])
+        for x, y, w, h in dl["boxes"]:
+            X, Y = max(1, round(x * sw / rw)), max(1, round(y * sh_ / rh))
+            Wd, Hd = round(w * sw / rw), round(h * sh_ / rh)
+            Wd, Hd = min(Wd, sw - X - 1), min(Hd, sh_ - Y - 1)
+            f.append(f"delogo=x={X}:y={Y}:w={Wd}:h={Hd}")
     if speed != 1.0:
         f.append(f"setpts=PTS/{speed}")
     f.append(f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1")
@@ -166,7 +187,12 @@ def render_shot(s, path_out, W, H, fps, cfg, base, enc):
         have = probe_dur(src)
         if have is not None and have - s.get("start", 0) < need - 0.05:
             print(f"  · {s['id']}: คลิปยาว {have:.2f}s ไม่พอ {need:.2f}s -> ค้างเฟรมสุดท้าย")
-        inp = ["-ss", str(s.get("start", 0)), "-i", src]
+        # "end" = เวลาจบของช็อตในคลิปต้นทาง (เช่นคลิปหลายช็อตจาก Kling) ตั้งก่อนจุดตัดจริง ~1 เฟรม
+        # (ffmpeg -t ยังหยิบเฟรมที่เริ่มตรงขอบมาด้วย) กันไม่ให้หยิบเฟรม
+        # ของช็อตถัดไปมาตอนแปลง fps — ถ้าสั้นไปจะค้างเฟรมสุดท้ายแทน
+        lim = ["-t", f"{s['end'] - s.get('start', 0):.3f}"] if "end" in s else []
+        inp = ["-ss", str(s.get("start", 0)), *lim, "-i", src]
+        s = dict(s, _src_wh=probe_wh(src))
     vf = shot_filter(s, W, H, fps, cfg)
     run(["ffmpeg", "-y", "-v", "error", *inp, "-an", "-vf", vf, "-t", str(dur),
          *enc, path_out])
@@ -304,6 +330,11 @@ def main():
     fps = cfg.get("fps", 30)
     enc = ["-c:v", "libx264", "-preset", "ultrafast" if a.preview else "medium",
            "-crf", "23" if a.preview else "17", "-r", str(fps)]
+    # ปัดความยาวทุกช็อต (และจอดำ) ให้ลงเฟรมพอดี ไม่งั้นภาพเลื่อนจากเสียงสะสมทีละช็อต
+    for s in cfg["shots"]:
+        s["dur"] = round(s["dur"] * fps) / fps
+        if s.get("in") == "black":
+            s["in_dur"] = round(s.get("in_dur", 0.4) * fps) / fps
     tl, total = timeline(cfg["shots"])
     work = os.path.join(base, "build" + ("_preview" if a.preview else ""))
     os.makedirs(work, exist_ok=True)
