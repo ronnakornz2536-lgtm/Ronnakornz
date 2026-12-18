@@ -11,11 +11,11 @@ GIRL = ("a small 6-year-old girl with long black hair in two loose braids, a sim
         "sleeping on her side on a white pillow under a light blue blanket")
 BEAR = ("a 35 cm old patchwork teddy bear sewn from mismatched fabric patches (brown corduroy, faded blue denim and cream felt) with thick visible stitched seams, "
         "round ears, a stitched brown nose, one small black button eye and one round amber glass bead eye, and a small split seam on its left shoulder "
-        "with white stuffing peeking out; its weapons are two long steel knitting needles that it wields like twin swords, each swing leaving a bright white slash trail")
+        "with white stuffing peeking out; its weapons are two long steel knitting needles that it wields like twin swords, each swing leaving a glowing golden slash arc")
 SNAKE = ("a huge, very long snake made of thick black shadow smoke with fuzzy flame-like edges that wisp and dissolve into the air, its body as thick as a man's arm, "
          "two glowing white slit eyes, a wide mouth with two long curved white fangs and a flicking forked black tongue; it pours out of the air vent like liquid smoke")
 CH = {"girl": GIRL, "bear": BEAR, "snake": SNAKE}
-SOUND = ("Sound: one second of eerie silence with a faint hiss at the start; then heavy impacts, rapid metallic swishes and clangs of the twin needles, slash after slash, fabric ripping, "
+SOUND = ("Sound: one second of eerie silence with a faint hiss at the start; then intense fast battle music with pounding taiko drums under the whole fight, loud and relentless, with rapid metallic swishes and clangs of the twin needles, slash after slash, explosions of impact, fabric ripping, "
          "the snake's loud hisses and screeches through the fight; silence on the black screen; a soft music-box lullaby plays over the calm shot; "
          "it stops, and the film ends on a quiet creepy hiss. No dialogue, no voices.")
 
@@ -25,43 +25,43 @@ S = [
   "The shadow snake's head hangs down from the darkness above, its two glowing white slit eyes fixed on the sleeping girl; it slowly opens its wide mouth, long white fangs bared just above her face, forked tongue flicking. The girl does not move. Instant dread.",
   ["girl", "snake"], {"in": "fade", "in_dur": 0.3}, "HOOK: หัวงูห้อยลงมาอ้าปากเขี้ยวเหนือหน้าเด็กทันที"),
  ("s02", 1.0, "Close-up on the snake's open jaws, static camera, small impact shake.",
-  "Two steel knitting needles cut across the frame in a fast X-shaped double slash, leaving bright white slash trails, and smash the snake's jaw away from the girl; black smoke bursts from the hit. Sudden and violent.",
+  "Two steel knitting needles cut across the frame in a fast X-shaped double slash, leaving two glowing golden slash arcs, and smash the snake's jaw away from the girl; black smoke bursts from the hit. Sudden and violent.",
   ["snake"], {"shake": {"at": 0.3, "amount": 14, "len": 0.4}}, "เข็มคู่ฟันกากบาทเข้าขากรรไกรงูกระเด็น (ภาพสั่น)"),
  ("s03", 0.8, "Extreme close-up, straight on the patchwork bear's face, static camera.",
   "The patchwork bear's face fills the frame, a knitting needle in each paw crossed in front of it. Its round amber glass bead eye suddenly flares with bright glowing golden light. The golden eye glow is the brightest thing in the dark frame.",
   ["bear"], {"in": "flash"}, "แฟลชขาว: ตาอำพันสว่างวาบ เข็มคู่ไขว้หน้า"),
- ("s04", 3.5, "Wide shot of the floor area in front of the bed, eye level from across the room, the camera facing away from the bed so the bed is not in frame, static camera.",
-  "The shadow snake pours down onto the wooden floor and rises up in a tall coil, hissing. The patchwork bear leaps down and unleashes a rapid flurry of slashes with both needles, left-right-left-right, carving the snake's body again and again as it advances; every cut sprays black smoke. Rapid slash flurry with white slash trails.",
-  ["bear", "snake"], {}, "สู้ 1: หมีกระโดดลงฟันรัวซ้ายขวา ๆ ใส่ลำตัวงู ควันพุ่งทุกแผล"),
+ ("s04", 3.5, "Low-angle tracking shot along the floor in front of the bed, the camera moving sideways fast with the bear, facing away from the bed so the bed is not in frame.",
+  "The shadow snake pours down onto the wooden floor and rises up in a tall coil, hissing. The patchwork bear leaps down and unleashes a rapid flurry of slashes with both needles, left-right-left-right, carving the snake's body again and again as it advances; every cut sprays black smoke. Rapid slash flurry with glowing golden slash arcs, sparks and embers.",
+  ["bear", "snake"], {}, "สู้ 1 (กล้องแทร็กตามหมี): ฟันรัวซ้ายขวาใส่ลำตัวงู รอยฟันทองเรือง"),
  ("s05", 1.2, "Close shot, eye level, static camera, small impact shake.",
-  "The snake strikes; the bear parries the fangs with one needle and slashes back with the other in the same instant, then again and again, a blur of clashing steel and fangs. Rapid slash flurry with white slash trails.",
+  "The snake strikes; the bear parries the fangs with one needle and slashes back with the other in the same instant, then again and again, a blur of clashing steel and fangs, each clash throwing a shower of golden sparks and a ring-shaped shockwave. Rapid slash flurry with glowing golden slash arcs, sparks and embers.",
   ["bear", "snake"], {"shake": {"at": 0.3, "amount": 14, "len": 0.4}}, "Close: ปัดเขี้ยวด้วยเข็มหนึ่ง ฟันสวนด้วยอีกเข็ม รัว ๆ"),
  ("s06", 1.0, "Medium shot, eye level, static camera.",
-  "The bear spins like a top with both needles out, a whirlwind of white slash trails that slices the snake's body in several places at once; black smoke explodes outward. Rapid slash flurry with white slash trails.",
+  "The bear spins like a top with both needles out, a whirlwind of glowing golden slash arcs that slices the snake's body in several places at once; black smoke explodes outward. Rapid slash flurry with glowing golden slash arcs, sparks and embers.",
   ["bear", "snake"], {}, "หมุนตัวเป็นลูกข่างฟันรอบตัว ลำตัวงูขาดหลายท่อน ควันระเบิด"),
- ("s07", 3.5, "Wide shot of the floor and the wall, eye level, the bed not in frame, static camera.",
-  "The snake's tail whips around and smashes the bear into the wall; the bear kicks off the wall like a spring, shoots back across the room and slashes through the snake in a blur, lands, turns and dashes through it again from the other side, slash after slash, faster and faster. Rapid slash flurry with white slash trails.",
-  ["bear", "snake"], {}, "สู้ 2: โดนหางฟาดชนผนัง ถีบผนังพุ่งกลับฟันทะลุไปมาเร็วขึ้นเรื่อย ๆ"),
+ ("s07", 3.5, "Very wide shot of the floor and the wall from a low angle, the tiny bear dwarfed by the huge snake rearing above it, the bed not in frame, static camera.",
+  "The snake's tail whips around and smashes the bear into the wall; the bear kicks off the wall like a spring, shoots back across the room and slashes through the snake in a blur, lands, turns and dashes through it again from the other side, slash after slash, faster and faster. Rapid slash flurry with glowing golden slash arcs, sparks and embers.",
+  ["bear", "snake"], {}, "สู้ 2 (ภาพกว้าง หมีตัวจิ๋ว vs งูยักษ์): ถีบผนังพุ่งกลับฟันทะลุไปมา"),
  ("s08", 1.2, "Close shot, eye level, static camera.",
-  "The snake coils tightly around the bear and squeezes; the split seam on its shoulder rips and white stuffing bursts out; the bear's needles flash and slice the coils apart from the inside in a burst of rapid cuts, smoke spraying everywhere. Rapid slash flurry with white slash trails.",
+  "The snake coils tightly around the bear and squeezes; the split seam on its shoulder rips and white stuffing bursts out; the bear's needles flash and slice the coils apart from the inside in a burst of rapid cuts, smoke spraying everywhere. Rapid slash flurry with glowing golden slash arcs, sparks and embers.",
   ["bear", "snake"], {}, "งูรัด ตะเข็บปริ นุ่นทะลัก หมีฟันรัวจากข้างในจนขดขาด"),
  ("s09", 1.0, "Extreme close-up, static camera, small impact shake.",
-  "The snake's wide jaws lunge straight at the camera, fangs first; two crossed knitting needles slam up between the jaws and block them, sparks of white light, trembling under the pressure. Close, violent, terrifying.",
+  "The snake's wide jaws lunge straight at the camera, fangs first; two crossed knitting needles slam up between the jaws and block them in a burst of golden sparks, trembling under the pressure. Close, violent, terrifying.",
   ["snake"], {"shake": {"at": 0.15, "amount": 16, "len": 0.5}}, "ECU: ปากงูพุ่งเข้ากล้อง เข็มคู่ไขว้รับไว้"),
- ("s10", 4.0, "Wide shot of the wall above the bed, low angle from the floor looking up, the girl not in frame, static camera.",
-  "The snake flees fast up the wall toward the air-conditioner vent; the patchwork bear runs straight up the wall after it, slashing nonstop with both needles as it climbs, dozens of white slash trails crisscrossing the wall, chunks of black smoke flying off the snake. Rapid slash flurry with white slash trails.",
+ ("s10", 4.0, "Wide shot of the wall above the bed, low angle from the floor, the camera tilting up fast to follow the climb, the girl not in frame.",
+  "The snake flees fast up the wall toward the air-conditioner vent; the patchwork bear runs straight up the wall after it, slashing nonstop with both needles as it climbs, dozens of glowing golden slash arcs crisscrossing the wall, chunks of black smoke flying off the snake. Rapid slash flurry with glowing golden slash arcs, sparks and embers.",
   ["bear", "snake"], {}, "สู้ 3 บนผนัง: งูหนีขึ้นช่องแอร์ หมีวิ่งขึ้นผนังไล่ฟันไม่หยุด รอยฟันขาวไขว้เต็มผนัง"),
  ("s11", 2.2, "Medium shot at the air vent high on the wall, slightly low angle, static camera.",
-  "The snake's head is half inside the vent slats; the bear braces against the wall, hooks a needle into the snake and rips it back out, then both fall away from the wall while the bear keeps slashing in mid-air. Rapid slash flurry with white slash trails.",
+  "The snake's head is half inside the vent slats; the bear braces against the wall, hooks a needle into the snake and rips it back out, then both fall away from the wall while the bear keeps slashing in mid-air. Rapid slash flurry with glowing golden slash arcs, sparks and embers.",
   ["bear", "snake"], {}, "หัวงูมุดช่องแอร์ หมีเกี่ยวกระชากออกมา ร่วงลงพร้อมฟันกลางอากาศ"),
  ("s12", 1.5, "Full shot, very low hero angle looking up, static camera.",
   "The patchwork bear lands on top of the snake's coiled body on the floor and raises both knitting needles high in an X above its head, its amber eye glowing gold, stuffing spilling from its shoulder. Heroic silhouette against the moonlight beam.",
   ["bear", "snake"], {}, "มุมฮีโร่: ยืนบนขดงู ชูเข็มคู่ไขว้เป็น X ตาทองเรือง"),
  ("s13", 3.5, "Medium shot of the floor, slightly high angle, static camera, small impact shake.",
-  "The bear unleashes a final storm of slashes on the snake's head, so fast the needles become a white blur, then drives both needles straight down through the snake's head, pinning it to the floorboards. The snake thrashes wildly, then its coils go limp. Rapid slash flurry with white slash trails.",
+  "The bear unleashes a final storm of slashes on the snake's head, so fast the needles become a blur and dozens of glowing golden slash arcs crisscross the frame, then drives both needles straight down through the snake's head, pinning it to the floorboards. The snake thrashes wildly, then its coils go limp. Rapid slash flurry with glowing golden slash arcs, sparks and embers.",
   ["bear", "snake"], {"shake": {"at": 0.4, "amount": 16, "len": 0.5}}, "ฟันรัวสุดท้ายจนเข็มเบลอเป็นแสงขาว แล้วปักเข็มคู่ทะลุหัวงู"),
  ("s14", 1.0, "Medium shot, eye level, static camera, small impact shake.",
-  "The snake bursts apart along every slash line into black smoke and scattering shadow fragments that dissolve in the moonlight, with smeared motion blur; the two needles stay standing in the floorboards.",
+  "With a blinding golden flash, the snake bursts apart along every glowing slash line into black smoke and scattering shadow fragments that dissolve in the moonlight, embers swirling; the two needles stay standing in the floorboards.",
   ["bear", "snake"], {"shake": {"at": 0.1, "amount": 12, "len": 0.4}}, "งูแตกตามรอยฟันทุกเส้นเป็นควัน เข็มคู่ยังปักพื้น"),
  ("s15", 0.8, "Medium shot, eye level, static camera.",
   "The patchwork bear stands alone next to the two needles among fading wisps of black smoke, stuffing hanging from its torn shoulder. Its glowing amber eye slowly dims; the bear sways as if about to fall.",
@@ -87,7 +87,7 @@ assert abs(total - 35.0) < 1e-6, total
 head = (f"A 35-second wordless anime horror short film in {len(S)} shots with hard cuts. Setting for every shot: {ROOM}. "
         f"Style for every shot: {STYLE}. Keep the characters, the room and the lighting exactly the same in every shot. "
         "Every shot uses a static camera unless stated. The girl never appears in the fight shots. "
-        "Every fight shot is fast anime sword-fight action: a rapid flurry of slashes with bright white slash trails, speed lines, afterimages and smeared motion blur, short impactful hits.")
+        "Every fight shot is fast, high-impact anime sword-fight action like a top-tier TV anime battle: a rapid flurry of slashes where each swing leaves a big glowing golden crescent slash arc (warm gold, contrasting with the cobalt-blue scene), showers of sparks and glowing embers in the air, radial speed lines, smeared motion blur, afterimages and a bright flash on every hit.")
 chars = "Characters (identical in every shot): " + " ".join(f"{NAMES[k]} is {v}." for k, v in CH.items())
 lines = []
 i = 0
@@ -136,6 +136,16 @@ md = f"""# หมีปะชุน (Patchwork Bear) — prompt ทั้งเ�
 | ช็อต | เวลา | ยาว | เนื้อหา |
 |---|---|---|---|
 {tbl}
+
+## ปรับตามคลิปตัวอย่างฉากต่อสู้ (อนิเมะทีวีวาดมือ 23 วิ)
+ที่วัดได้ → ที่ใส่ใน prompt:
+- **สีคู่ตรงข้าม:** ฉากแดงไฟ แต่รอยฟันเป็นแสงฟ้าเรืองตัดกัน → ของเราฉากน้ำเงิน รอยฟันเป็น **โค้งแสงสีทองเรือง** (สีเดียวกับตาหมี)
+- **รอยฟันเป็นโค้ง/วงแหวนใหญ่รอบตัว + ประกายไฟ ถ่านลอยเต็มจอ + speed lines** → สั่งทุกช็อตสู้
+- **สเกลต่างกันมาก:** ตัวละครจิ๋วกระเด็นหน้ามอนสเตอร์ยักษ์ → ช็อต 7 หมีตัวจิ๋ว vs งูยักษ์
+- **กล้องเคลื่อนตามคนวิ่ง** (ไม่นิ่งตลอดแบบเรื่องแมว) → ช็อต 4 แทร็กข้าง, ช็อต 10 กล้องเงยตาม
+- **แฟลชขาวเต็มจอ + แสงดาวสี่แฉก** ตอนปะทะใหญ่, ระเบิดแสงทุกครั้งที่ฟันโดน → ช็อต 13–14 แฟลชทอง
+- **เสียงดังตลอด** (-14.6 LUFS ไม่มีช่วงเงียบ, กลองหนัก) → สั่งเพลงต่อสู้กลองไทโกะในส่วนเสียง
+- **ตัดเร็วมาก** (~40 จุดตัดใน 23 วิ ช็อตละ ~0.3–1 วิ) — Kling ทำช็อตสั้นขนาดนี้ไม่ได้ ผมจะทำตอนตัดต่อแทน: ซอยช็อตแอ็กชันให้สั้นลง แทรกช็อตหน้าใกล้ แทรกแฟลชขาวตรงจังหวะฟันโดน
 
 ## บทเรียนที่ใส่ไว้แล้ว (จากเรื่องแมว)
 - ฉากต่อสู้ทุกช็อต **กล้องหันออกจากเตียง / เด็กไม่อยู่ในเฟรม** — เรื่องแมวเด็กหายจากเตียงกลางฉากสู้
