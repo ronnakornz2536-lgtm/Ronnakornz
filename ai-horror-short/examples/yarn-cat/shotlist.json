@@ -21,6 +21,11 @@
   "CAT": "a small handmade knitted wool cat doll about 30 cm tall, faded cream yarn with visible knit texture, patched with mismatched yarn squares, one eye is an embroidered X stitch, the other eye is a round green glass marble, a loose red yarn tail, slightly lumpy shape",
   "INK": "a creature made of thick black ink smoke with fuzzy charcoal-scribble edges that dissolve into the air, long thin spider-like limbs, several simple round white eyes with black outlines, a wide mouth with rows of thin white needle teeth"
  },
+ "flow_names": {
+  "GIRL": "the girl",
+  "CAT": "the cat doll",
+  "INK": "the ink creature"
+ },
  "audio": {
   "peak_db": -2.0,
   "beds": [

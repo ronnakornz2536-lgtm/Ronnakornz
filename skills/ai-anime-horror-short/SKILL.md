@@ -35,6 +35,7 @@ Make ORIGINAL characters/story in this genre (never the bunny/star/zipper-mouth/
 1. **Story**: 2–3 one-line loglines (guardian that tolerates morphing + ink/smoke monster + twist). 3 characters, 1 room.
 2. **Shot list** `shotlist.json`: copy the example and keep its timing (it matches the reference cuts within 0.1 s). Per shot: `motion` `subtle`/`action`, `blur` on action shots, `impact` on the monster's defeat, `in: flash` on the eye shot, `in: black` before the calm act, mark the wide establishing shot `test_shot`.
 3. **Prompts**: `python assemble.py shotlist.json --prompts` → `<name>_prompts.md` (character sheets first, test shot first). Rules in `references/prompt-guide.md`.
+   - **User has only Google Flow** (no image tool): `--flow` → `<name>_flow_prompts.md`, Text-to-Video prompts with every present character's full description repeated in each shot (shots are generated separately, so the model can't remember a character). Needs `flow_names` in the shotlist. Read the whole file after export (duplicate words, leftover CAPS names).
 4. **Test shot**: user generates the character sheets and the test shot's IMAGE only, sends it. Compare with the reference frames (look, palette, line weight). Fix the style block until it matches. Then the test shot's video; check motion; then the rest.
 5. **Clips arrive** → `clips/sNN.mp4`. Pick `start` = the best `dur` seconds (before the AI starts to morph, usually the first half). `--stills` to check, then full render once: `python assemble.py shotlist.json`.
 

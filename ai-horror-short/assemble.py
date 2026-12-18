@@ -11,6 +11,7 @@
 """
 import argparse
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -182,6 +183,52 @@ def build_audio(cfg, tl, total, out_wav):
                     master_peak_db=cfg.get("audio", {}).get("peak_db", -1.0))
 
 
+def flow_text(text, names):
+    """แทนชื่อตัวละครตัวพิมพ์ใหญ่ (GIRL, CAT's, the INK creature) ด้วยชื่อเรียกธรรมดา"""
+    for k, v in names.items():
+        text = re.sub(rf"\bthe {k}\b", v, text)
+        text = re.sub(rf"\b{k}'s\b", f"{v}'s", text)
+        text = re.sub(rf"\b{k}\b", v, text)
+    text = re.sub(r"\b(\w+) \1\b", r"\1", text)  # คำซ้ำติดกัน เช่น "creature creature"
+    return text[:1].upper() + text[1:]
+
+
+def export_flow(cfg, path):
+    """prompt สำหรับ Google Flow แบบ Text to Video (ไม่ต้องมีภาพก่อน):
+    ฉาก + คำบรรยายตัวละครเต็มทุกช็อต + การขยับ + สไตล์ เพราะแต่ละช็อตเจนแยกกัน AI จำตัวละครข้ามช็อตไม่ได้"""
+    style = cfg.get("style", "")
+    vstyle = cfg.get("video_style", {})
+    chars = cfg.get("characters", {})
+    names = cfg.get("flow_names", {k: k.lower() for k in chars})
+    _, total = timeline(cfg["shots"])
+    L = [f"# {cfg.get('title', 'untitled')} — prompt สำหรับ Flow (Text to Video)\n",
+         f"รวม {len(cfg['shots'])} ช็อต ยาว {total:.1f} วินาที · ตั้งค่า: แนวนอน 16:9 · เลือกโมเดลคุณภาพสูงสุดที่มี (Quality ไม่ใช่ Fast)\n",
+         "## ลำดับการเจน (ประหยัดเครดิต)",
+         "1. เจน **ช็อตทดสอบ ⭐ อันเดียว** (ขอ 2 ผลลัพธ์ต่อครั้งพอ) → ส่งคลิปให้ Claude ตรวจลุค/การขยับก่อน",
+         "2. ผ่านแล้วค่อยเจนช็อตอื่นทีละช็อต",
+         "3. เสียงที่ Flow ใส่มาไม่ต้องสนใจ — ตอนประกอบเราตัดทิ้งและใส่เสียงของเราเอง",
+         "4. คลิปยาว 8 วิ แต่เราใช้แค่ช่วงที่ดีที่สุดตามความยาวช็อต\n"]
+    shots = sorted(cfg["shots"], key=lambda s: not s.get("test_shot"))
+    for s in shots:
+        if not (s.get("image_prompt") or s.get("video_prompt")):
+            continue
+        both = s.get("image_prompt", "") + " " + s.get("video_prompt", "")
+        present = [k for k in chars if re.search(rf"\b{k}\b", both)]
+        cdesc = " ".join(f"{names[k][0].upper() + names[k][1:]} is {chars[k]}." for k in present)
+        scene = flow_text(s.get("image_prompt", ""), names)
+        action = flow_text(s.get("video_prompt", ""), names)
+        suf = vstyle.get(s.get("motion", "subtle"), "")
+        prompt = f"{scene} {cdesc} Action: {action} Style: {style} {suf}".replace("  ", " ")
+        tag = "  ⭐ ช็อตทดสอบ — เจนอันนี้อันเดียวก่อน" if s.get("test_shot") else ""
+        L.append(f"## {s['id']} — ใช้ {s['dur']}s{tag}")
+        if s.get("note"):
+            L.append(f"_{s['note']}_\n")
+        L.append(f"```\n{prompt}\n```\n")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(L))
+    print("wrote", path)
+
+
 def export_prompts(cfg, path):
     style = cfg.get("style", "")
     vstyle = cfg.get("video_style", {})
@@ -227,6 +274,7 @@ def main():
     ap.add_argument("-o", "--out", default=None)
     ap.add_argument("--preview", action="store_true", help="640x360 เร็ว ๆ")
     ap.add_argument("--prompts", action="store_true")
+    ap.add_argument("--flow", action="store_true", help="prompt สำหรับ Flow แบบ Text to Video")
     ap.add_argument("--audio-only", action="store_true")
     ap.add_argument("--stills", action="store_true")
     a = ap.parse_args()
@@ -234,6 +282,9 @@ def main():
     cfg = json.load(open(a.shotlist, encoding="utf-8"))
     base = os.path.dirname(os.path.abspath(a.shotlist))
     name = cfg.get("name", "short")
+    if a.flow:
+        export_flow(cfg, os.path.join(base, f"{name}_flow_prompts.md"))
+        return
     if a.prompts:
         export_prompts(cfg, os.path.join(base, f"{name}_prompts.md"))
         return

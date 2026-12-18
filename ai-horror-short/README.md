@@ -11,6 +11,8 @@ motion blur ช็อตแอ็กชัน, impact frame, แฟลช/จอ
 cd ai-horror-short
 # 1) ส่งออก prompt: ตัวละครก่อน → ช็อตทดสอบ ⭐ → ช็อตที่เหลือ
 python assemble.py examples/yarn-cat/shotlist.json --prompts
+#    มีแค่ Google Flow (ไม่มีตัวเจนภาพ): ใช้ prompt แบบ Text to Video แทน
+python assemble.py examples/yarn-cat/shotlist.json --flow
 # 2) เจน "ภาพ" ตัวละคร + ภาพช็อตทดสอบ ส่งให้ Claude ตรวจก่อน แล้วค่อยเจนวิดีโอ/ช็อตอื่น
 # 3) ฟังเสียงได้ก่อนมีคลิป
 python assemble.py examples/yarn-cat/shotlist.json --audio-only     # -> examples/yarn-cat/build/audio.wav
