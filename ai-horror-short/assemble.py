@@ -203,6 +203,56 @@ def black_seg(path_out, dur, W, H, fps, enc):
          f"color=c=black:s={W}x{H}:r={fps}", "-vf", "format=yuv420p", *enc, path_out])
 
 
+def build_source_audio(cfg, tl, total, base, out_wav, sr=48000):
+    """audio.mode = "source": ใช้เสียงเดิมของคลิป ตัดตามช่วงเดียวกับภาพทุกช็อต (ไม่ใส่เสียงสังเคราะห์)
+    ช่วงจอดำใช้เสียงต้นทางที่ต่อจากช็อตก่อนหน้า ต่อรอยด้วย fade สั้น ๆ กันเสียงคลิก"""
+    import wave
+    import numpy as np
+    n = int(round(total * sr))
+    mix = np.zeros((n, 2), np.float32)
+    fade = int(0.008 * sr)
+
+    def grab(src, t0, dur):
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t0:.4f}", "-t", f"{dur:.4f}", "-i", src,
+                              "-vn", "-ac", "2", "-ar", str(sr), "-f", "f32le", "-"],
+                             capture_output=True).stdout
+        return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+
+    def place(seg, at):
+        if not len(seg):
+            return
+        k = min(fade, len(seg) // 2)
+        if k:
+            r = np.linspace(0, 1, k, dtype=np.float32)[:, None]
+            seg[:k] *= r
+            seg[-k:] *= r[::-1]
+        i = int(round(at * sr))
+        m = min(len(seg), n - i)
+        if m > 0:
+            mix[i:i + m] += seg[:m]
+
+    prev = None  # (src, เวลาจบในต้นทาง)
+    for s, st, gap in tl:
+        src = s.get("file") and os.path.join(base, s["file"])
+        if gap and prev:
+            place(grab(prev[0], prev[1], gap), st - gap)
+        if src and os.path.exists(src) and not src.lower().endswith(IMG_EXT):
+            t0 = s.get("start", 0)
+            place(grab(src, t0, s["dur"]), st)
+            prev = (src, t0 + s["dur"])
+        else:
+            prev = None
+    pk = float(np.abs(mix).max()) if n else 0
+    lim = 10 ** (-1 / 20)
+    if pk > lim:  # กันแตกเท่านั้น ไม่ปรับความดังอื่น
+        mix *= lim / pk
+    with wave.open(out_wav, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((np.clip(mix, -1, 1) * 32767).astype("<i2").tobytes())
+
+
 def build_audio(cfg, tl, total, out_wav):
     starts = {s["id"]: st for s, st, _ in tl}
     ends = {s["id"]: st + s["dur"] for s, st, _ in tl}
@@ -340,8 +390,11 @@ def main():
     os.makedirs(work, exist_ok=True)
 
     wav = os.path.join(work, "audio.wav")
-    print(f"เสียง: สังเคราะห์ {total:.2f}s ...")
-    build_audio(cfg, tl, total, wav)
+    print(f"เสียง: {'เสียงเดิมของคลิป' if cfg.get('audio', {}).get('mode') == 'source' else 'สังเคราะห์'} {total:.2f}s ...")
+    if cfg.get("audio", {}).get("mode") == "source":
+        build_source_audio(cfg, tl, total, base, wav)
+    else:
+        build_audio(cfg, tl, total, wav)
     if a.audio_only:
         print("wrote", wav)
         return
