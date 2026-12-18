@@ -38,7 +38,7 @@ python assemble.py examples/yarn-cat/shotlist.json
 | `impact` | `{"at":0,"dur":0.12}` แวบภาพขาว-ดำคอนทราสต์จัด (ได้ผลดีเมื่อตัวละครสว่างกว่าพื้นหลัง) |
 | `in` / `out` | `cut` `fade` `flash` `black`(+`in_dur`) / `fade`(+`out_dur`) |
 | `push`, `shake` | กล้องดันช้า ๆ, กล้องสั่น `{"at","amount","len"}` |
-| `grade`, `bloom`, `grain`, `vignette` | ค่าเริ่มต้น none / 0.2 / 3 / false (ทดสอบกับภาพอนิเมะจริงแล้ว) |
+| `grade`, `bloom`, `grain`, `vignette` | ค่าเริ่มต้น none / 0.2 / 3 / false (ทดสอบกับภาพอนิเมะจริงแล้ว) · คลิปจาก Flow ใช้ `grade: flow_blue` (เทา → น้ำเงินเข้มแบบต้นฉบับ กันไฟสีอุ่นไว้) |
 | `text` | ข้อความกลางจอ ฟอนต์ Prompt |
 | `sfx` | `[{"type","at","gain","dur"}]` เวลานับจากต้นช็อต (ติดลบได้) |
 | `image_prompt`, `video_prompt`, `note` | ไปอยู่ในไฟล์ prompts |

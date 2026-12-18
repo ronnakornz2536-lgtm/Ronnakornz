@@ -18,19 +18,19 @@ Character reference sheet, a 6-year-old girl with a short black bob haircut and 
 ```
 **CAT**
 ```
-Character reference sheet, a small handmade knitted wool cat doll about 30 cm tall, faded cream yarn with visible knit texture, patched with mismatched yarn squares, one eye is an embroidered X stitch, the other eye is a round green glass marble, a loose red yarn tail, slightly lumpy shape, front view and side view, neutral pose, plain dark blue background. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded with clean thin lineart, cool blue night lighting, no background details. No text, no watermark.
+Character reference sheet, a small handmade crocheted wool cat doll about 30 cm tall, cream yarn with visible stitch texture, pink inner ears, blue and brown patchwork squares sewn on its body, one eye is a round green glass marble, the other eye is an embroidered X stitch, a red yarn bow tied at its neck, a loose red yarn tail, slightly lumpy shape, front view and side view, neutral pose, plain dark blue background. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded with clean thin lineart, cool blue night lighting, no background details. No text, no watermark.
 ```
 **INK**
 ```
-Character reference sheet, a creature made of thick black ink smoke with fuzzy charcoal-scribble edges that dissolve into the air, long thin spider-like limbs, several simple round white eyes with black outlines, a wide mouth with rows of thin white needle teeth, front view and side view, neutral pose, plain dark blue background. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded with clean thin lineart, cool blue night lighting, no background details. No text, no watermark.
+Character reference sheet, a creature made of thick black ink smoke with fuzzy charcoal-scribble edges that dissolve into the air, long thin spider-like limbs, exactly two large round white eyes with black outlines, a wide mouth with rows of thin white needle teeth, front view and side view, neutral pose, plain dark blue background. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded with clean thin lineart, cool blue night lighting, no background details. No text, no watermark.
 ```
 
 ## s02 — ใช้ 5.0s  ไฟล์: `clips/s02.mp4`  ⭐ ช็อตทดสอบ — เจนอันนี้อันเดียวก่อน
-_Wide: INK ลุกขึ้นโค้งเหนือเตียง เด็กหลับ ตุ๊กตาแมวตกคว่ำอยู่บนพรม — ช็อตนี้กำหนดลุคทั้งเรื่อง ใช้เป็นช็อตทดสอบ_
+_Wide: INK ลุกขึ้นโค้งเหนือเตียง เด็กหลับ ตุ๊กตาแมวนอนตะแคงนิ่งบนพรม — ช็อตนี้กำหนดลุคทั้งเรื่อง ใช้เป็นช็อตทดสอบ_
 
 **ภาพเฟรมแรก:**
 ```
-Wide shot of the whole bedroom from a low angle: GIRL asleep in a small wooden bed under the window, the INK creature risen and arching over the bed with its long limbs on the bedframe, CAT lying face down on a round rug on the floor in the foreground, moonlight beam crossing the room, crescent-moon nightlight glowing on the bedside table. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, child's bedroom at night, deep blue monochrome palette, cold moonlight beam through the window, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
+Wide shot of the whole bedroom from a low angle: GIRL asleep in a small wooden bed under the window, the INK creature risen and arching over the bed with its long limbs on the bedframe, CAT lying limp on its side on a round rug on the floor in the foreground, its face toward the camera, moonlight beam crossing the room, crescent-moon nightlight glowing on the bedside table. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, sparse minimalist child's bedroom at night with plain bare walls (no posters, no pictures, no wall clock, no other toys), a strong diagonal volumetric moonlight beam shining through the window across the room, saturated deep cobalt blue monochrome palette, high contrast, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
 ```
 **วิดีโอจากภาพ (subtle):**
 ```
@@ -42,7 +42,7 @@ _เปิด: มือหมึกดำนิ้วยาวคืบออ�
 
 **ภาพเฟรมแรก:**
 ```
-Low angle at floor level in a very dark bedroom, a long-fingered hand made of black ink smoke creeping out from under the bed skirt onto the wooden floor, its fingertips rim-lit by the warm glow of the nightlight, most of the frame in deep shadow. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, child's bedroom at night, deep blue monochrome palette, cold moonlight beam through the window, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
+Low angle at floor level in a very dark bedroom, a long-fingered hand made of black ink smoke creeping out from under the bed skirt onto the wooden floor, its fingertips rim-lit by the warm glow of the nightlight, most of the frame in deep shadow. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, sparse minimalist child's bedroom at night with plain bare walls (no posters, no pictures, no wall clock, no other toys), a strong diagonal volumetric moonlight beam shining through the window across the room, saturated deep cobalt blue monochrome palette, high contrast, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
 ```
 **วิดีโอจากภาพ (subtle):**
 ```
@@ -54,7 +54,7 @@ _Close: ปากฟันเข็มเหนือใบหน้าเด็
 
 **ภาพเฟรมแรก:**
 ```
-Close-up from beside the pillow: the INK creature's wide mouth with rows of thin white needle teeth hanging just above GIRL's sleeping face, a drop of black ink dripping from a tooth. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, child's bedroom at night, deep blue monochrome palette, cold moonlight beam through the window, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
+Close-up from beside the pillow: the INK creature's wide mouth with rows of thin white needle teeth hanging just above GIRL's sleeping face, a drop of black ink dripping from a tooth. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, sparse minimalist child's bedroom at night with plain bare walls (no posters, no pictures, no wall clock, no other toys), a strong diagonal volumetric moonlight beam shining through the window across the room, saturated deep cobalt blue monochrome palette, high contrast, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
 ```
 **วิดีโอจากภาพ (subtle):**
 ```
@@ -66,7 +66,7 @@ _แขนไหมพรมของแมวพุ่งเข้าเฟร�
 
 **ภาพเฟรมแรก:**
 ```
-Close shot over GIRL's sleeping head: a lumpy knitted yarn paw of CAT punching up into the INK creature's needle-teeth jaw from the bottom of the frame. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, child's bedroom at night, deep blue monochrome palette, cold moonlight beam through the window, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
+Close shot over GIRL's sleeping head: a lumpy knitted yarn paw of CAT punching up into the INK creature's needle-teeth jaw from the bottom of the frame. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, sparse minimalist child's bedroom at night with plain bare walls (no posters, no pictures, no wall clock, no other toys), a strong diagonal volumetric moonlight beam shining through the window across the room, saturated deep cobalt blue monochrome palette, high contrast, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
 ```
 **วิดีโอจากภาพ (action):**
 ```
@@ -78,7 +78,7 @@ _แฟลชขาว: หน้าแมวใกล้ ๆ ตาลูกแ
 
 **ภาพเฟรมแรก:**
 ```
-Extreme close-up of CAT's knitted face holding the INK creature's jaw open with both paws, its green glass marble eye glowing bright green, the X-stitch eye beside it. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, child's bedroom at night, deep blue monochrome palette, cold moonlight beam through the window, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
+Extreme close-up of CAT's knitted face holding the INK creature's jaw open with both paws, its green glass marble eye glowing bright green, the X-stitch eye beside it. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, sparse minimalist child's bedroom at night with plain bare walls (no posters, no pictures, no wall clock, no other toys), a strong diagonal volumetric moonlight beam shining through the window across the room, saturated deep cobalt blue monochrome palette, high contrast, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
 ```
 **วิดีโอจากภาพ (subtle):**
 ```
@@ -90,7 +90,7 @@ _Wide ฉากต่อสู้: แมวกับหมึกกลิ้ง
 
 **ภาพเฟรมแรก:**
 ```
-Wide shot of the bedroom: CAT and the INK creature locked in a struggle on the floor beside the bed, black ink splashing, GIRL still asleep in bed, moonlight beam. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, child's bedroom at night, deep blue monochrome palette, cold moonlight beam through the window, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
+Wide shot of the bedroom: CAT and the INK creature locked in a struggle on the floor beside the bed, black ink splashing, GIRL still asleep in bed, moonlight beam. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, sparse minimalist child's bedroom at night with plain bare walls (no posters, no pictures, no wall clock, no other toys), a strong diagonal volumetric moonlight beam shining through the window across the room, saturated deep cobalt blue monochrome palette, high contrast, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
 ```
 **วิดีโอจากภาพ (action):**
 ```
@@ -102,7 +102,7 @@ _Low angle ฮีโร่: แมวยืนหันหลัง ถือไ
 
 **ภาพเฟรมแรก:**
 ```
-Very low angle from behind CAT standing on the rug, holding a long wooden knitting needle like a spear, a loose red yarn trailing from its paw, the INK creature blurred in the background. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, child's bedroom at night, deep blue monochrome palette, cold moonlight beam through the window, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
+Very low angle from behind CAT standing on the rug, holding a long wooden knitting needle like a spear, a loose red yarn trailing from its paw, the INK creature blurred in the background. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, sparse minimalist child's bedroom at night with plain bare walls (no posters, no pictures, no wall clock, no other toys), a strong diagonal volumetric moonlight beam shining through the window across the room, saturated deep cobalt blue monochrome palette, high contrast, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
 ```
 **วิดีโอจากภาพ (subtle):**
 ```
@@ -114,7 +114,7 @@ _INK ถูกด้ายแดงมัดกับพื้น ไม้ถ�
 
 **ภาพเฟรมแรก:**
 ```
-Medium shot by the bed: the INK creature pinned flat on the floor, wrapped tightly in red yarn, a knitting needle stuck through it into the floorboards, its white eyes wide, CAT standing over it with its green eye glowing. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, child's bedroom at night, deep blue monochrome palette, cold moonlight beam through the window, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
+Medium shot by the bed: the INK creature pinned flat on the floor, wrapped tightly in red yarn, a knitting needle stuck through it into the floorboards, its white eyes wide, CAT standing over it with its green eye glowing. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, sparse minimalist child's bedroom at night with plain bare walls (no posters, no pictures, no wall clock, no other toys), a strong diagonal volumetric moonlight beam shining through the window across the room, saturated deep cobalt blue monochrome palette, high contrast, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
 ```
 **วิดีโอจากภาพ (subtle):**
 ```
@@ -126,7 +126,7 @@ _INK ละลายเป็นแอ่งหมึก_
 
 **ภาพเฟรมแรก:**
 ```
-Medium shot: the INK creature melting into a spreading puddle of black ink on the floor, wisps of black smoke rising, CAT standing at the edge of the puddle. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, child's bedroom at night, deep blue monochrome palette, cold moonlight beam through the window, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
+Medium shot: the INK creature melting into a spreading puddle of black ink on the floor, wisps of black smoke rising, CAT standing at the edge of the puddle. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, sparse minimalist child's bedroom at night with plain bare walls (no posters, no pictures, no wall clock, no other toys), a strong diagonal volumetric moonlight beam shining through the window across the room, saturated deep cobalt blue monochrome palette, high contrast, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
 ```
 **วิดีโอจากภาพ (action):**
 ```
@@ -138,7 +138,7 @@ _เปิดด้วย impact frame (แวบขาว-ดำ 0.12 วิ �
 
 **ภาพเฟรมแรก:**
 ```
-CAT standing alone over the black ink puddle on the floor, green marble eye glowing softly, moonlight on the floorboards. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, child's bedroom at night, deep blue monochrome palette, cold moonlight beam through the window, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
+CAT standing alone over the black ink puddle on the floor, green marble eye glowing softly, moonlight on the floorboards. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, sparse minimalist child's bedroom at night with plain bare walls (no posters, no pictures, no wall clock, no other toys), a strong diagonal volumetric moonlight beam shining through the window across the room, saturated deep cobalt blue monochrome palette, high contrast, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
 ```
 **วิดีโอจากภาพ (subtle):**
 ```
@@ -150,7 +150,7 @@ _สงบ: เด็กหลับกอดตุ๊กตาแมว ไฟ�
 
 **ภาพเฟรมแรก:**
 ```
-Medium close-up of GIRL sleeping peacefully on her side, hugging CAT under her arm, the crescent-moon nightlight glowing warmly on the bedside table behind her, soft moonlight on the blanket. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, child's bedroom at night, deep blue monochrome palette, cold moonlight beam through the window, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
+Medium close-up of GIRL sleeping peacefully on her side, hugging CAT under her arm, the crescent-moon nightlight glowing warmly on the bedside table behind her, soft moonlight on the blanket. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, sparse minimalist child's bedroom at night with plain bare walls (no posters, no pictures, no wall clock, no other toys), a strong diagonal volumetric moonlight beam shining through the window across the room, saturated deep cobalt blue monochrome palette, high contrast, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
 ```
 **วิดีโอจากภาพ (subtle):**
 ```
@@ -162,7 +162,7 @@ _หักมุม: มุมต่ำจากหมอนมองไปท�
 
 **ภาพเฟรมแรก:**
 ```
-Low angle from the pillow looking across the edge of the bed toward the dark floor, several black ink fingers curling up over the bed edge, CAT's knitted head blurred in the foreground with its green marble eye. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, child's bedroom at night, deep blue monochrome palette, cold moonlight beam through the window, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
+Low angle from the pillow looking across the edge of the bed toward the dark floor, several black ink fingers curling up over the bed edge, CAT's knitted head blurred in the foreground with its green marble eye. Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, sparse minimalist child's bedroom at night with plain bare walls (no posters, no pictures, no wall clock, no other toys), a strong diagonal volumetric moonlight beam shining through the window across the room, saturated deep cobalt blue monochrome palette, high contrast, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.
 ```
 **วิดีโอจากภาพ (subtle):**
 ```

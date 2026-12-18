@@ -5,12 +5,12 @@
  "width": 1920,
  "height": 1080,
  "fps": 30,
- "grade": "none",
+ "grade": "flow_blue",
  "on_twos": true,
  "bloom": 0.2,
  "grain": 3,
  "vignette": false,
- "style": "Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, child's bedroom at night, deep blue monochrome palette, cold moonlight beam through the window, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.",
+ "style": "Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded characters with clean thin lineart, softly painted background, sparse minimalist child's bedroom at night with plain bare walls (no posters, no pictures, no wall clock, no other toys), a strong diagonal volumetric moonlight beam shining through the window across the room, saturated deep cobalt blue monochrome palette, high contrast, dark shadows, soft bloom around light sources, one small warm crescent-moon nightlight as the only warm accent, 16:9 widescreen. No text, no watermark.",
  "character_style": "Anime movie screenshot, high-budget 2020s Japanese anime film, cel-shaded with clean thin lineart, cool blue night lighting, no background details. No text, no watermark.",
  "video_style": {
   "subtle": "Japanese 2D anime animation, limited animation, camera locked off, only small subtle movement, everything else stays still, no 3D, no morphing, no new characters, no dialogue, no music.",
@@ -18,8 +18,8 @@
  },
  "characters": {
   "GIRL": "a 6-year-old girl with a short black bob haircut and straight bangs, simple clean anime face design, light blue pajamas",
-  "CAT": "a small handmade knitted wool cat doll about 30 cm tall, faded cream yarn with visible knit texture, patched with mismatched yarn squares, one eye is an embroidered X stitch, the other eye is a round green glass marble, a loose red yarn tail, slightly lumpy shape",
-  "INK": "a creature made of thick black ink smoke with fuzzy charcoal-scribble edges that dissolve into the air, long thin spider-like limbs, several simple round white eyes with black outlines, a wide mouth with rows of thin white needle teeth"
+  "CAT": "a small handmade crocheted wool cat doll about 30 cm tall, cream yarn with visible stitch texture, pink inner ears, blue and brown patchwork squares sewn on its body, one eye is a round green glass marble, the other eye is an embroidered X stitch, a red yarn bow tied at its neck, a loose red yarn tail, slightly lumpy shape",
+  "INK": "a creature made of thick black ink smoke with fuzzy charcoal-scribble edges that dissolve into the air, long thin spider-like limbs, exactly two large round white eyes with black outlines, a wide mouth with rows of thin white needle teeth"
  },
  "flow_names": {
   "GIRL": "the girl",
@@ -93,7 +93,7 @@
    "motion": "subtle",
    "push": 0.03,
    "test_shot": true,
-   "note": "Wide: INK ลุกขึ้นโค้งเหนือเตียง เด็กหลับ ตุ๊กตาแมวตกคว่ำอยู่บนพรม — ช็อตนี้กำหนดลุคทั้งเรื่อง ใช้เป็นช็อตทดสอบ",
+   "note": "Wide: INK ลุกขึ้นโค้งเหนือเตียง เด็กหลับ ตุ๊กตาแมวนอนตะแคงนิ่งบนพรม — ช็อตนี้กำหนดลุคทั้งเรื่อง ใช้เป็นช็อตทดสอบ",
    "sfx": [
     {
      "type": "breath",
@@ -101,7 +101,7 @@
      "gain": -10
     }
    ],
-   "image_prompt": "Wide shot of the whole bedroom from a low angle: GIRL asleep in a small wooden bed under the window, the INK creature risen and arching over the bed with its long limbs on the bedframe, CAT lying face down on a round rug on the floor in the foreground, moonlight beam crossing the room, crescent-moon nightlight glowing on the bedside table.",
+   "image_prompt": "Wide shot of the whole bedroom from a low angle: GIRL asleep in a small wooden bed under the window, the INK creature risen and arching over the bed with its long limbs on the bedframe, CAT lying limp on its side on a round rug on the floor in the foreground, its face toward the camera, moonlight beam crossing the room, crescent-moon nightlight glowing on the bedside table.",
    "video_prompt": "The ink creature slowly leans closer over the sleeping girl. The girl and the doll stay still."
   },
   {

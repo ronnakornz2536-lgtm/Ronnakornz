@@ -51,3 +51,11 @@ Make ORIGINAL characters/story in this genre (never the bunny/star/zipper-mouth/
 4. Audio: 0.5 s RMS envelope vs reference (mean diff ≈ 4 dB in the example), spectrum balance, true peak ≤ −1 dBFS after AAC.
 5. Read the exported prompts file fully.
 6. Tell the user plainly what was not verified (e.g. how Flow will actually render a prompt).
+
+## Lessons from the first real Flow test (s02, 1280x720 24 fps)
+- Look was close (anime, characters as described) but greyer than the reference: sat 0.52 vs 0.78, RGB 0.15,0.22,0.29 vs 0.10,0.24,0.41, contrast 0.13 vs 0.16. `grade: flow_blue` fixes it (measured after pipeline: RGB 0.09,0.21,0.40) and keeps warm lights warm with a mask — a plain channel grade turned the warm nightlight cyan.
+- Flow added clutter (posters with garbled text, teddy bear, wall clock) and no moonlight beam → the style block now asks for a sparse bare room and a strong diagonal beam.
+- "several eyes" changed from 4 to 2 during the clip → give exact counts.
+- Motion was ~3x the reference shot (smoke drifting); `on_twos` gives the cadence (measured 11.6 images/s) but not less motion.
+- Bug found: bloom blended in YUV turned the image purple; it now blends in RGB. Always measure output colour against the source after any filter change.
+- Lock character descriptions to what the first good generation produced (e.g. the cat's red bow), so later shots match it.

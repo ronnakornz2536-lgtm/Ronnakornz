@@ -109,14 +109,25 @@ def shot_filter(s, W, H, fps, cfg):
         a0, a1 = imp.get("at", 0.0), imp.get("at", 0.0) + imp.get("dur", 0.12)
         en = f"enable='between(t,{a0},{a1})'"
         f.append(f"hue=s=0:{en},curves=all='0/0 0.42/0 0.58/1 1/1':{en}")
-    g = GRADES.get(opt("grade", "none"), "")
-    if g:
-        f.append(g)
+    grade = opt("grade", "none")
+    if grade == "flow_blue":
+        # ปรับคลิปจาก Flow (เทาอมฟ้า) ให้เป็นน้ำเงินเข้มแบบต้นฉบับ โดยกันพื้นที่สีอุ่นไว้ (ไฟหัวเตียง/ตาเรือง)
+        # วัดจากคลิปทดสอบ s02: sat 0.52 -> 0.78, RGB 0.15,0.22,0.29 -> 0.09,0.21,0.40 (ต้นฉบับ 0.10,0.24,0.41)
+        warm = "clip((r(X,Y)-b(X,Y))*5,0,255)"
+        f.append("format=gbrp,split=3[fg0][fo0][fm0];"
+                 "[fg0]colorchannelmixer=rr=0.68:gg=1.08:bb=1.40,curves=all='0/0 0.25/0.21 0.75/0.81 1/1'[fg1];"
+                 f"[fm0]scale=iw/4:ih/4,geq=r='{warm}':g='{warm}':b='{warm}',gblur=sigma=3,scale={W}:{H}[fm1];"
+                 "[fg1][fo0][fm1]maskedmerge,format=yuv420p")
+    else:
+        g = GRADES.get(grade, "")
+        if g:
+            f.append(g)
     # bloom: แสงฟุ้งรอบจุดสว่าง (หน้าต่าง, ไฟหัวเตียง, ตาเรือง) แบบในต้นฉบับ
     bloom = opt("bloom", 0.2)
     if bloom:
-        f.append(f"split[m][g];[g]curves=all='0/0 0.72/0 1/1',gblur=sigma={max(2, W // 90)}[gb];"
-                 f"[m][gb]blend=all_mode=screen:all_opacity={bloom}")
+        # ต้องผสมใน RGB (gbrp): ถ้าผสม screen ใน YUV ช่องสี U/V จะถูกดันจนภาพอมม่วง (บั๊กที่เจอจากคลิปทดสอบ s02)
+        f.append(f"format=gbrp,split[m][g];[g]curves=all='0/0 0.72/0 1/1',gblur=sigma={max(2, W // 90)}[gb];"
+                 f"[m][gb]blend=all_mode=screen:all_opacity={bloom},format=yuv420p")
     if opt("vignette", False):
         f.append("vignette=angle=PI/5")
     grain = opt("grain", 3)
