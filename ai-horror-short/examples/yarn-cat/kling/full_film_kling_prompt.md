@@ -14,7 +14,7 @@
 ### ตั้งค่า
 1. โมเดล Kling 4.5 · สัดส่วน **16:9** · ความยาว **35 วิ**
 2. **เจน Draft 480p ก่อน 1 ครั้ง** แล้วส่งมาให้ผมตรวจ (ลุค, ตัวละครคงที่ไหม, ช็อตครบ 12 ไหม, ตัดตรงเวลาไหม) ผ่านแล้วค่อยเจน 1080p
-3. **ไม่ต้องใส่เฟรมแรก** — `s02_first_frame.png` เป็นภาพของช็อต 2 ถ้าใส่เป็นเฟรมแรก ช็อต 1 จะกลายเป็นภาพห้องกว้างแทนมือหมึกใต้เตียง
+3. **ห้ามใช้ `s02_first_frame.png` เป็นเฟรมแรก** — ภาพนี้เป็นภาพของช็อต 2 ถ้าใส่เป็นเฟรมแรก ช็อต 1 จะกลายเป็นภาพห้องกว้างแทนมือหมึกใต้เตียง → ใช้ภาพแรก/ภาพจบจากหัวข้อ 🖼️ ด้านล่างแทน
 4. เสียง: ปิดได้ก็ปิด (ไม่ปิดก็ได้ ผมตัดทิ้งแล้วใส่เสียงของเราเอง)
 5. ถ้ามีช่อง Negative prompt ใส่ตัวที่อยู่ด้านล่าง (ไม่มีช่องก็ไม่เป็นไร prompt หลักห้ามโปสเตอร์/ของเล่นไว้แล้ว)
 
@@ -52,6 +52,27 @@ Characters (identical in every shot): The girl is a small 6-year-old girl with a
 
 [30.2s–34.7s] Shot 12: Close-up, low angle from the pillow, looking across the edge of the bed toward the dark floor; the cat doll's head blurred in the foreground, static camera. In the darkness beyond the bed edge, several thin black ink fingers curl up over the edge of the mattress. More ink fingers slowly creep up over the edge; then, in the foreground, the cat doll's green marble eye slowly lights up again. Cold and creepy; the green eye glow is the final image.
 ```
+
+---
+## 🖼️ ภาพเฟรมแรก + เฟรมจบ (เจนเป็นภาพนิ่งก่อน แล้วใส่ใน Kling 4.5)
+เจนในโหมดสร้างภาพของ Kling (AI Images) หรือแอปเจนภาพตัวอื่นก็ได้ · สัดส่วน **16:9**
+- ถ้าแอปให้ใส่ภาพอ้างอิงสไตล์ ให้ใส่ `s02_first_frame.png` เพื่อให้สีกับลายเส้นตรงกับช็อต 2
+- เจนอย่างละ 2–4 ภาพ **แล้วส่งมาให้ผมเลือกก่อน** ผมจะเช็กสี ความมืด ความคม และวัดค่าเทียบกับคลิปต้นฉบับ ก่อนเอาไปเจนวิดีโอ
+- ภาพแรก = จุดเริ่มของช็อต 1 (ปลายนิ้วหมึกเพิ่งโผล่) · ภาพจบ = ภาพสุดท้ายของช็อต 12 (ตาเขียวสว่าง นิ้วหมึกเกาะขอบเตียง)
+
+**ภาพแรก (first frame):**
+```
+Close-up at floor level, low angle, the camera almost on the floorboards, looking at the dark gap under the edge of a wooden bed. Almost the whole frame is deep blue-black shadow. From the darkness under the bed, the tips of a long thin black ink-smoke hand with spider-like fingers and sharp black claws are just creeping out onto the wooden floorboards, in the lower middle of the frame. The hand is made of thick black ink smoke with fuzzy flame-like edges that wisp into the air. Only the fingertips are rim-lit by a faint warm yellow glow from off-screen; a thin strip of cold blue moonlight lies across the floorboards. No face, no eyes, no people, no other objects. Quiet, ominous. Anime screenshot, modern Japanese TV anime key frame, high-budget 2020s anime movie look, cel shading with clean thin lineart, softly painted background, saturated deep cobalt-blue monochrome palette, high contrast with deep shadows, soft bloom around light sources, subtle film grain, 16:9 widescreen. Setting: a small, sparse child's bedroom at night with a dark wooden floor, a round blue rug, a single wooden bed, plain bare dark-blue walls, cold moonlight from a window, and a crescent-moon lamp glowing warm yellow on a nightstand (the only warm light).
+```
+**ภาพจบ (end frame):**
+```
+Close-up, low angle from the pillow, looking across the edge of the bed toward the dark floor. In the foreground on the left, the head of a crocheted cream-colored wool cat doll, slightly out of focus, with visible knit stitch texture, pink inner ears, a brown patch on the side of its head, a black embroidered X-stitch eye, and one round green glass marble eye glowing bright green, the brightest thing in the frame. In the darkness beyond the edge of the mattress, in the background on the right, four or five thin black ink-smoke fingers with sharp claws curl up over the mattress edge, with fuzzy smoky edges; no face, no eyes on the ink. Cold, creepy, very dark frame lit only by the green eye glow and faint blue moonlight. Anime screenshot, modern Japanese TV anime key frame, high-budget 2020s anime movie look, cel shading with clean thin lineart, softly painted background, saturated deep cobalt-blue monochrome palette, high contrast with deep shadows, soft bloom around light sources, subtle film grain, 16:9 widescreen. Setting: a small, sparse child's bedroom at night with a dark wooden floor, a round blue rug, a single wooden bed, plain bare dark-blue walls, cold moonlight from a window, and a crescent-moon lamp glowing warm yellow on a nightstand (the only warm light).
+```
+**Negative prompt (ภาพนิ่ง):**
+```
+3D render, CGI, realistic, photorealistic, storybook illustration, watercolor, bright, daylight, text, watermark, logo, posters, toys, extra eyes, face on the ink, people, extra limbs
+```
+ตอนเจนวิดีโอ: ใส่ภาพแรกในช่อง start frame ใส่ภาพจบในช่อง end frame แล้วใช้ prompt ⭐ ด้านบนตามเดิม
 
 ---
 ## (สำหรับ Kling เวอร์ชันอื่น) ภาพอ้างอิงที่ใส่ได้ (ถ้าแอปให้ใส่)
